@@ -1,0 +1,27 @@
+# Dependencies & Build
+node_modules/
+dist/
+
+# Secrets & Environment (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+client_secret*.json
+token*.json
+
+# Ephemeral Outputs & Logs
+output/posters/*.png
+output/videos/*.mp4
+output/metadata/*.json
+logs/*.log
+logs/*.json
+logs/*.md
+assets/backgrounds/generated-*.png
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

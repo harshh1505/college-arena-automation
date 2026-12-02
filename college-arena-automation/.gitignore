@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+dist/
+
+# Secrets & Environment
+.env
+.env.local
+.env.*.local
+*.pem
+client_secret*.json
+token*.json
+
+# Generated outputs & logs (ephemeral; GitHub Actions uploads as artifacts)
+output/posters/*.png
+output/videos/*.mp4
+output/metadata/*.json
+logs/*.log
+logs/*.json
+assets/backgrounds/generated-*.png
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

@@ -1,0 +1,139 @@
+name: College Arena Daily YouTube Shorts
+
+on:
+  schedule:
+    # 13:30 UTC = 19:00 IST (7:00 PM IST) every day
+    - cron: '30 13 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Skip YouTube upload (generate poster + video only)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      force_run:
+        description: 'Run even if a Short was already published today (IST)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      privacy_status:
+        description: 'YouTube privacy status override'
+        required: false
+        default: 'public'
+        type: choice
+        options:
+          - 'public'
+          - 'unlisted'
+          - 'private'
+
+concurrency:
+  group: college-arena-daily-shorts
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: college-arena-automation
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: college-arena-automation/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install FFmpeg and system fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          ffmpeg -version
+          ffprobe -version
+
+      - name: Validate environment and configuration
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SEARCH_API_KEY: ${{ secrets.SEARCH_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          YOUTUBE_PRIVACY_STATUS: ${{ inputs.privacy_status || 'public' }}
+        run: npm run validate:env
+
+      - name: Run daily YouTube Shorts pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SEARCH_API_KEY: ${{ secrets.SEARCH_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          FORCE_RUN: ${{ inputs.force_run || 'false' }}
+          YOUTUBE_PRIVACY_STATUS: ${{ inputs.privacy_status || 'public' }}
+        run: npm start
+
+      - name: Collect YouTube Analytics (best-effort)
+        if: ${{ (inputs.dry_run || 'false') != 'true' }}
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+        run: npm run analytics
+
+      - name: Commit and push updated publishing history
+        if: ${{ success() && (inputs.dry_run || 'false') != 'true' }}
+        run: |
+          git config user.name "college-arena-bot"
+          git config user.email "college-arena-bot@users.noreply.github.com"
+          git add history/published_topics.json history/published_videos.json history/analytics.json assets/music/licenses.json
+          if git diff --staged --quiet; then
+            echo "No history changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(history): record daily Short [skip ci]"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "History pushed successfully."
+              exit 0
+            fi
+            echo "Push conflict on attempt $i; retrying..."
+            sleep 3
+          done
+          echo "::error::Failed to push updated history after 3 attempts. Do NOT re-run YouTube upload; recover history JSON from workflow artifacts."
+          exit 1
+
+      - name: Upload output and diagnostic artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: college-arena-run-${{ github.run_number }}
+          retention-days: 14
+          path: |
+            college-arena-automation/output/
+            college-arena-automation/logs/
+            college-arena-automation/history/
