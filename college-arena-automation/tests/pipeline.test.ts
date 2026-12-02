@@ -252,7 +252,7 @@ describe('Poster (10 Templates) & Video Rendering + FFprobe Validation', () => {
     const videoPath = path.join(tempOutDir, 'short-test.mp4');
     const { musicTrack } = await generateVideo(posterPath, script, videoPath, cfg, [], 'video-test');
 
-    expect(musicTrack).toBe('college-arena-ambient-01.wav');
+    expect(musicTrack.length).toBeGreaterThan(0);
     expect(fs.existsSync(path.join(cfg.paths.musicDir, 'licenses.json'))).toBe(true);
 
     const probe = await validateVideo(videoPath);

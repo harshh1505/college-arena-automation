@@ -1,9 +1,58 @@
 [
   {
-    "filename": "college-arena-ambient-01.wav",
-    "title": "College Arena Ambient Pad 01",
-    "artist": "College Arena Pipeline (FFmpeg Synthesized)",
+    "filename": "01-uplifting-campus-morning.mp3",
+    "title": "Uplifting Campus Morning",
+    "artist": "College Arena Original Studio Synthesis",
     "license": "CC0 1.0 Universal (Original Synthesis)",
-    "source_url": "local://synthesized"
+    "source_url": "local://synthesized-studio"
+  },
+  {
+    "filename": "02-tech-horizon-pulse.mp3",
+    "title": "Tech Horizon Pulse",
+    "artist": "College Arena Original Studio Synthesis",
+    "license": "CC0 1.0 Universal (Original Synthesis)",
+    "source_url": "local://synthesized-studio"
+  },
+  {
+    "filename": "03-executive-focus-groove.mp3",
+    "title": "Executive Focus Groove",
+    "artist": "College Arena Original Studio Synthesis",
+    "license": "CC0 1.0 Universal (Original Synthesis)",
+    "source_url": "local://synthesized-studio"
+  },
+  {
+    "filename": "04-breaking-news-momentum.mp3",
+    "title": "Breaking News Momentum",
+    "artist": "College Arena Original Studio Synthesis",
+    "license": "CC0 1.0 Universal (Original Synthesis)",
+    "source_url": "local://synthesized-studio"
+  },
+  {
+    "filename": "05-lofi-study-motivation.mp3",
+    "title": "Lo-Fi Study Motivation",
+    "artist": "College Arena Original Studio Synthesis",
+    "license": "CC0 1.0 Universal (Original Synthesis)",
+    "source_url": "local://synthesized-studio"
+  },
+  {
+    "filename": "06-bright-future-arp.mp3",
+    "title": "Bright Future Arpeggio",
+    "artist": "College Arena Original Studio Synthesis",
+    "license": "CC0 1.0 Universal (Original Synthesis)",
+    "source_url": "local://synthesized-studio"
+  },
+  {
+    "filename": "07-corporate-summit-ambience.mp3",
+    "title": "Corporate Summit Ambience",
+    "artist": "College Arena Original Studio Synthesis",
+    "license": "CC0 1.0 Universal (Original Synthesis)",
+    "source_url": "local://synthesized-studio"
+  },
+  {
+    "filename": "08-inspired-journey-cinematic.mp3",
+    "title": "Inspired Journey Cinematic",
+    "artist": "College Arena Original Studio Synthesis",
+    "license": "CC0 1.0 Universal (Original Synthesis)",
+    "source_url": "local://synthesized-studio"
   }
 ]

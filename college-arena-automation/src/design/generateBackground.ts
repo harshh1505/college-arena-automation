@@ -22,13 +22,50 @@ const TEMPLATE_VISUAL_THEMES: Record<TemplateType, string> = {
 };
 
 /**
- * Generates a deterministic deep-navy & electric-blue fallback background
- * using Sharp + SVG when Gemini image generation is unavailable.
+ * Selects a curated 1080x1920 wallpaper from assets/backgrounds/wallpapers/
+ * matching the category when possible, or falls back to deterministic SVG generation.
  */
 export async function generateFallbackBackground(
   outputPath: string,
-  publishCategory?: PublishCategory
+  publishCategory?: PublishCategory,
+  topic = ''
 ): Promise<string> {
+  const wallpapersDir = path.join(path.dirname(outputPath), 'wallpapers');
+  const defaultWallpapersDir = path.resolve(
+    path.dirname(outputPath),
+    '..',
+    '..',
+    'assets',
+    'backgrounds',
+    'wallpapers'
+  );
+  const candidateDir = fs.existsSync(wallpapersDir)
+    ? wallpapersDir
+    : fs.existsSync(defaultWallpapersDir)
+    ? defaultWallpapersDir
+    : null;
+
+  if (candidateDir) {
+    const allFiles = fs
+      .readdirSync(candidateDir)
+      .filter((f) => /\.(png|jpg|jpeg|webp)$/i.test(f))
+      .sort();
+    if (allFiles.length > 0) {
+      const catMatches = publishCategory
+        ? allFiles.filter((f) => f.includes(publishCategory))
+        : [];
+      const pool = catMatches.length > 0 ? catMatches : allFiles;
+      let hash = 0;
+      for (let i = 0; i < topic.length; i++) {
+        hash = (hash * 31 + topic.charCodeAt(i)) >>> 0;
+      }
+      const chosen = pool[hash % pool.length];
+      fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+      fs.copyFileSync(path.join(candidateDir, chosen), outputPath);
+      return outputPath;
+    }
+  }
+
   const palette = getThemePalette(publishCategory);
   const svg = `<svg width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -74,8 +111,8 @@ export async function generateBackground(
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 
   if (!config.geminiApiKey) {
-    logger.warn('generateBackground', 'No GEMINI_API_KEY configured; using deterministic fallback background');
-    return generateFallbackBackground(outputPath, publishCategory);
+    logger.warn('generateBackground', 'No GEMINI_API_KEY configured; using curated wallpaper background');
+    return generateFallbackBackground(outputPath, publishCategory, topic);
   }
 
   const theme = TEMPLATE_VISUAL_THEMES[templateType];
@@ -148,6 +185,6 @@ CRITICAL CONSTRAINTS:
       'Gemini image generation failed; falling back to deterministic SVG background',
       err
     );
-    return generateFallbackBackground(outputPath, publishCategory);
+    return generateFallbackBackground(outputPath, publishCategory, topic);
   }
 }
