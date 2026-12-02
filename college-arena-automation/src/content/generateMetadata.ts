@@ -1,5 +1,5 @@
-import { MANDATORY_PHONE_CTA } from '../design/templates/shared.js';
 import { GeneratedScript } from '../types.js';
+import { AppConfig } from '../utils/config.js';
 
 export interface YouTubeUploadMetadata {
   title: string;
@@ -8,7 +8,10 @@ export interface YouTubeUploadMetadata {
   categoryId: string; // '27' = Education
 }
 
-export function generateYouTubeMetadata(script: GeneratedScript): YouTubeUploadMetadata {
+export function generateYouTubeMetadata(
+  script: GeneratedScript,
+  config?: AppConfig
+): YouTubeUploadMetadata {
   // Ensure #Shorts is present for Shorts discovery while staying <= 100 chars
   let title = script.youtube_title.trim();
   if (!title.toLowerCase().includes('#shorts')) {
@@ -19,10 +22,16 @@ export function generateYouTubeMetadata(script: GeneratedScript): YouTubeUploadM
     title = title.slice(0, 100).trim();
   }
 
+  const categoryHashtags =
+    script.publish_category && config?.automation?.hashtags?.[script.publish_category]
+      ? config.automation.hashtags[script.publish_category]
+      : [];
+
   const normalizedHashtags = Array.from(
     new Set([
       '#Shorts',
       '#CollegeArena',
+      ...categoryHashtags,
       ...script.hashtags.map((h) => (h.startsWith('#') ? h : `#${h.replace(/\s+/g, '')}`)),
     ])
   ).slice(0, 8);
@@ -35,14 +44,20 @@ export function generateYouTubeMetadata(script: GeneratedScript): YouTubeUploadM
   const descriptionParts = [
     script.youtube_description.trim(),
     '',
+    script.college_name ? `Institution: ${script.college_name}${script.campus ? ` (${script.campus})` : ''}` : '',
+    script.news_publication_date ? `Source Publication Date: ${script.news_publication_date}` : '',
     `Key Takeaway: ${script.takeaway}`,
-    `Direct Admission Guidance: ${MANDATORY_PHONE_CTA}`,
+    script.contact_cta ? `Admission Guidance: ${script.contact_cta}` : '',
     '',
     'Sources & Official References:',
     sourcesBlock,
     '',
     normalizedHashtags.join(' '),
-  ];
+  ].filter((part, idx, arr) => {
+    // Keep intentional blank lines, drop empty optional lines
+    if (part !== '') return true;
+    return idx > 0 && arr[idx - 1] !== '';
+  });
 
   let description = descriptionParts.join('\n').trim();
   if (description.length > 4900) {

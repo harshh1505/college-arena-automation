@@ -1,0 +1,32 @@
+{
+  "id": "praxis-business-school",
+  "category": "mba",
+  "official_name": "Praxis Business School, Kolkata",
+  "short_name": "Praxis Business School",
+  "primary_campus": "Bakrahat Road, Kolkata",
+  "campuses": [
+    {
+      "campus_name": "Praxis Business School Kolkata",
+      "location": "Kolkata, West Bengal",
+      "admission_website": "https://praxis.ac.in/",
+      "notes": "Known for AICTE-approved PGDM and Business Analytics/Data Science programs."
+    }
+  ],
+  "official_website": "https://praxis.ac.in/",
+  "official_admission_website": "https://praxis.ac.in/",
+  "courses": ["PGDM (2-Year Full-Time)", "Specializations in Finance, Marketing, HR, Operations, Business Analytics"],
+  "eligibility": "Bachelor's degree with minimum 50% marks + CAT / XAT / CMAT / MAT / ATMA / GMAT",
+  "entrance_exams": ["CAT", "XAT", "CMAT", "MAT", "ATMA", "GMAT"],
+  "admission_process": "Online application, entrance test score, essay/WAT, and Personal Interview",
+  "fees": "Verify 2027 PGDM fee structure on praxis.ac.in",
+  "hostel_fees": "Verify residential/hostel charges on praxis.ac.in",
+  "placement_data": {
+    "placement_year": "Verify latest official Praxis PGDM placement report",
+    "is_expected_range": false,
+    "notes": "Check official praxis.ac.in placement report during live research"
+  },
+  "scholarships": "Praxis Merit & Director's Scholarships as notified",
+  "important_dates_note": "Verify 2027 PGDM application cycles on praxis.ac.in",
+  "sources": ["https://praxis.ac.in/"],
+  "last_verified_date": "2026-12-02"
+}

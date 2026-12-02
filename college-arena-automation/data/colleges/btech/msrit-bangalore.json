@@ -1,0 +1,32 @@
+{
+  "id": "msrit-bangalore",
+  "category": "btech",
+  "official_name": "Ramaiah Institute of Technology (MSRIT), Bengaluru",
+  "short_name": "MSRIT Bangalore",
+  "primary_campus": "MSR Nagar, Mathikere, Bengaluru",
+  "campuses": [
+    {
+      "campus_name": "MSRIT Main Campus",
+      "location": "Bengaluru, Karnataka",
+      "admission_website": "https://www.msrit.edu/admissions.html",
+      "notes": "Autonomous institute affiliated to VTU; distinct from Ramaiah University of Applied Sciences (RUAS)."
+    }
+  ],
+  "official_website": "https://www.msrit.edu/",
+  "official_admission_website": "https://www.msrit.edu/admissions.html",
+  "courses": ["BE CSE", "BE CSE (AI & ML)", "BE CSE (Cyber Security)", "BE ISE", "BE ECE", "BE EEE", "BE Mechanical", "BE Civil", "BE Chemical", "BE Biotechnology"],
+  "eligibility": "10+2 with Physics, Mathematics and Chemistry/Biotech/CS; KCET / COMEDK UGET eligibility",
+  "entrance_exams": ["KCET", "COMEDK UGET"],
+  "admission_process": "KEA KCET counselling, COMEDK UGET counselling, and official Management quota",
+  "fees": "Separate fee slabs for KCET, COMEDK, and Management quota; verify 2027 official MSRIT/KEA/COMEDK notifications",
+  "hostel_fees": "Verify MSRIT hostel charges on official admissions page",
+  "placement_data": {
+    "placement_year": "Verify latest official MSRIT placement report",
+    "is_expected_range": false,
+    "notes": "Check official msrit.edu placement statistics during live research"
+  },
+  "scholarships": "Karnataka state scholarships and institutional merit awards",
+  "important_dates_note": "Verify 2027 KCET and COMEDK UGET dates",
+  "sources": ["https://www.msrit.edu/", "https://www.msrit.edu/admissions.html", "https://www.comedk.org/"],
+  "last_verified_date": "2026-12-02"
+}

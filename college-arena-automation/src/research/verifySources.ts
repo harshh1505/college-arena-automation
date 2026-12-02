@@ -1,6 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
 import { z } from 'zod';
 import {
+  CollegeProfile,
   ScoredTopic,
   SearchResult,
   VerifiedResearchDocument,
@@ -37,11 +38,24 @@ const VerificationOutputSchema = z.object({
   factual_gate_passed: z.boolean(),
   factual_gate_reason: z.string(),
   summary: z.string(),
+  admission_status_2027: z
+    .enum([
+      'officially_announced_open',
+      'officially_announced_upcoming',
+      'expected_to_open',
+      'tentative_timeline',
+      'previous_year_reference',
+      'not_yet_announced',
+    ])
+    .optional(),
+  news_publication_date: z.string().optional(),
+  news_event_date: z.string().optional(),
 });
 
 export async function verifyTopicSources(
   candidate: ScoredTopic,
-  config: AppConfig
+  config: AppConfig,
+  collegeProfile?: CollegeProfile
 ): Promise<VerifiedResearchDocument> {
   logger.info('verifySources', `Researching and verifying topic: "${candidate.topic}"`);
 
@@ -95,19 +109,36 @@ Excerpt: ${s.snippet}`
 
   const ai = new GoogleGenAI({ apiKey: config.geminiApiKey });
 
-  const prompt = `You are a strict fact-checker for "College Arena", an Indian higher-education channel.
-Analyze the following retrieved sources for the topic: "${candidate.topic}" (Category: ${candidate.category}, Type: ${candidate.content_type}).
+  const collegeContextBlock = collegeProfile
+    ? `
+INSTITUTION REFERENCE PROFILE (Verify against live sources above; DO NOT mix campuses):
+- Official Name: ${collegeProfile.official_name}
+- Target Campus: ${candidate.campus || collegeProfile.primary_campus}
+- Official Website: ${collegeProfile.official_website}
+- Official Admission Portal: ${collegeProfile.official_admission_website}
+- Known Entrance Exams: ${collegeProfile.entrance_exams.join(', ')}
+- Last Verified Profile Date: ${collegeProfile.last_verified_date}
+`
+    : '';
 
+  const prompt = `You are a strict fact-checker for "College Arena", an Indian higher-education channel.
+Analyze the following retrieved sources for the topic: "${candidate.topic}" (Category: ${candidate.category}, Type: ${candidate.content_type}, Publish Category: ${candidate.publish_category || 'general'}).
+${collegeContextBlock}
 CRITICAL FACT-VERIFICATION RULES:
 1. Only extract facts and numerical statistics directly supported by the provided sources.
 2. Every claim MUST cite one of the exact source URLs provided below.
 3. Compare sources for contradictions. If major facts contradict without resolution, list them in "contradictions_found" and set "factual_gate_passed": false.
-4. SPECIAL RULE FOR COLLEGE PLACEMENT INFORMATION:
+4. ADMISSION 2027 ACCURACY RULE (for BTech / MBA):
+   - NEVER claim 2027 applications are open unless an official portal/source confirms it.
+   - Classify "admission_status_2027" accurately: "officially_announced_open", "officially_announced_upcoming", "expected_to_open", "tentative_timeline", "previous_year_reference", or "not_yet_announced".
+   - If using previous-year dates/fees/placements, explicitly note the year (e.g. "2025-26 cycle") and label timelines as "Expected timeline based on previous admission cycles."
+   - For multi-campus groups (SRM, VIT, IMI, IMT, Great Lakes), keep facts strictly scoped to the target campus (${candidate.campus || 'primary'}).
+5. SPECIAL RULE FOR COLLEGE PLACEMENT INFORMATION:
    - If actual average or highest placement figures are NOT explicitly reported in the sources, NEVER invent actual figures.
-   - Only provide an expected range if sufficient evidence exists, and set "is_expected_range": true and include "Expected, not actual" in the value or notes.
+   - Only provide an expected range if sufficient evidence exists, and set "is_expected_range": true and include "Expected, not actual" in the value or notes, along with the placement year.
    - Prefer omitting unsupported numbers over misleading viewers.
-5. For "news" topics, verify that the announcement is current and not an outdated article from previous years. If outdated, set "factual_gate_passed": false.
-6. Set "factual_gate_passed": true ONLY if there are at least 2 verified claims from credible sources and no unresolved contradictions.
+6. For "news" topics, verify the publication date and event date, and ensure the announcement is current and not an outdated article from previous years. If outdated, set "factual_gate_passed": false.
+7. Set "factual_gate_passed": true ONLY if there are at least 2 verified claims from credible sources and no unresolved contradictions.
 
 Retrieved Sources:
 ${sourcesText}
@@ -139,7 +170,10 @@ Return strictly valid JSON matching:
   "contradictions_found": ["string"],
   "factual_gate_passed": true | false,
   "factual_gate_reason": "clear explanation",
-  "summary": "concise factual summary"
+  "summary": "concise factual summary",
+  "admission_status_2027": "officially_announced_open" | "officially_announced_upcoming" | "expected_to_open" | "tentative_timeline" | "previous_year_reference" | "not_yet_announced",
+  "news_publication_date": "optional YYYY-MM-DD",
+  "news_event_date": "optional YYYY-MM-DD or date range"
 }`;
 
   const verified = await withRetry(
@@ -193,5 +227,14 @@ Return strictly valid JSON matching:
     factual_gate_passed: gatePassed,
     factual_gate_reason: gateReason,
     summary: verified.summary,
+    publish_category: candidate.publish_category,
+    college_id: candidate.college_id,
+    college_name: candidate.college_name,
+    campus: candidate.campus,
+    topic_format: candidate.topic_format,
+    suggested_hook: candidate.suggested_hook,
+    admission_status_2027: verified.admission_status_2027,
+    news_publication_date: verified.news_publication_date,
+    news_event_date: verified.news_event_date,
   };
 }

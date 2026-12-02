@@ -1,0 +1,32 @@
+{
+  "id": "kiit-ksom",
+  "category": "mba",
+  "official_name": "KIIT School of Management (KSOM), Bhubaneswar",
+  "short_name": "KIIT (KSOM)",
+  "primary_campus": "KIIT Bhubaneswar, Odisha",
+  "campuses": [
+    {
+      "campus_name": "KIIT School of Management (KSOM)",
+      "location": "Bhubaneswar, Odisha",
+      "admission_website": "https://ksom.ac.in/",
+      "notes": "Flagship management school of KIIT Deemed University."
+    }
+  ],
+  "official_website": "https://ksom.ac.in/",
+  "official_admission_website": "https://ksom.ac.in/programs/mba/",
+  "courses": ["MBA (2-Year Full-Time)", "Super MBA", "Specializations in Marketing, Finance, HR, Operations, Business Analytics"],
+  "eligibility": "Bachelor's degree with minimum 50% aggregate + KIITEE Management / CAT / XAT / CMAT / MAT / GMAT",
+  "entrance_exams": ["KIITEE Management", "CAT", "XAT", "CMAT", "MAT", "GMAT"],
+  "admission_process": "Application, KIITEE Management or national exam score, followed by GD & PI",
+  "fees": "Verify 2027 MBA total fee (including tuition & hostel if bundled) on ksom.ac.in",
+  "hostel_fees": "Verify residential hostel & mess details on official KSOM portal",
+  "placement_data": {
+    "placement_year": "Verify latest official KSOM placement report",
+    "is_expected_range": false,
+    "notes": "Check official ksom.ac.in placement report during live research"
+  },
+  "scholarships": "KIITEE Management & national entrance percentile scholarships",
+  "important_dates_note": "Verify KIITEE Management 2027 application & GD/PI schedule",
+  "sources": ["https://ksom.ac.in/", "https://kiit.ac.in/"],
+  "last_verified_date": "2026-12-02"
+}

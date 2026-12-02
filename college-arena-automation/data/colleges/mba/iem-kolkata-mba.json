@@ -1,0 +1,32 @@
+{
+  "id": "iem-kolkata-mba",
+  "category": "mba",
+  "official_name": "Institute of Engineering & Management (IEM), Kolkata — MBA",
+  "short_name": "IEM Kolkata MBA",
+  "primary_campus": "Salt Lake Sector V, Kolkata",
+  "campuses": [
+    {
+      "campus_name": "IEM Salt Lake MBA",
+      "location": "Salt Lake Sector V, Kolkata, West Bengal",
+      "admission_website": "https://iem.edu.in/",
+      "notes": "Distinct from UEM Kolkata MBA."
+    }
+  ],
+  "official_website": "https://iem.edu.in/",
+  "official_admission_website": "https://iem.edu.in/admission/",
+  "courses": ["MBA", "MBA in Business Analytics / Finance / Marketing / HR"],
+  "eligibility": "Bachelor's degree from recognized university + CAT / MAT / JEMAT / IEMCET",
+  "entrance_exams": ["CAT", "MAT", "JEMAT", "IEMCET"],
+  "admission_process": "Entrance test score + GD/PI & institute admission process",
+  "fees": "Verify 2027 MBA tuition structure from official IEM Kolkata portal",
+  "hostel_fees": "Verify hostel charges from official IEM Kolkata portal",
+  "placement_data": {
+    "placement_year": "Verify latest official IEM Kolkata MBA placement report",
+    "is_expected_range": false,
+    "notes": "Separate MBA placement data from BTech placement data"
+  },
+  "scholarships": "Verify institutional & state scholarships on iem.edu.in",
+  "important_dates_note": "Verify 2027 JEMAT, MAT, and IEM MBA admission dates",
+  "sources": ["https://iem.edu.in/", "https://iem.edu.in/admission/"],
+  "last_verified_date": "2026-12-02"
+}

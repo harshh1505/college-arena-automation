@@ -1,0 +1,32 @@
+{
+  "id": "iiswbm-kolkata",
+  "category": "mba",
+  "official_name": "Indian Institute of Social Welfare and Business Management (IISWBM), Kolkata",
+  "short_name": "IISWBM Kolkata",
+  "primary_campus": "College Square West, Kolkata",
+  "campuses": [
+    {
+      "campus_name": "IISWBM Main Campus",
+      "location": "College Square West, Kolkata, West Bengal",
+      "admission_website": "https://www.iiswbm.edu/",
+      "notes": "University of Calcutta affiliated; offers MBA (Day), MBA (HRM), MBA (Evening), and Public Systems."
+    }
+  ],
+  "official_website": "https://www.iiswbm.edu/",
+  "official_admission_website": "https://www.iiswbm.edu/",
+  "courses": ["MBA (Day)", "MBA (HRM)", "MBA (Public Systems)", "MBA (Evening)"],
+  "eligibility": "Honours/Bachelor's degree from recognized university + CAT (for MBA Day/HRM) / MAT/CMAT/JEMAT (program-specific; verify 2027)",
+  "entrance_exams": ["CAT", "MAT", "CMAT", "JEMAT"],
+  "admission_process": "Program-specific entrance exam shortlisting followed by GD and PI",
+  "fees": "Verify 2027 program-wise MBA fees on iiswbm.edu",
+  "hostel_fees": "Verify hostel/accommodation details on iiswbm.edu",
+  "placement_data": {
+    "placement_year": "Verify latest official IISWBM placement report",
+    "is_expected_range": false,
+    "notes": "Check program-wise placement data on iiswbm.edu"
+  },
+  "scholarships": "Verify state/institute scholarships on iiswbm.edu",
+  "important_dates_note": "Verify 2027 MBA Day & HRM application deadlines",
+  "sources": ["https://www.iiswbm.edu/"],
+  "last_verified_date": "2026-12-02"
+}

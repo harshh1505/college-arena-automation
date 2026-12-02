@@ -1,0 +1,32 @@
+{
+  "id": "eiilm-kolkata",
+  "category": "mba",
+  "official_name": "Eastern Institute for Integrated Learning in Management (EIILM), Kolkata",
+  "short_name": "EIILM Kolkata",
+  "primary_campus": "Waterloo Street / Salt Lake, Kolkata",
+  "campuses": [
+    {
+      "campus_name": "EIILM Kolkata",
+      "location": "Kolkata, West Bengal",
+      "admission_website": "https://www.eiilm.co.in/",
+      "notes": "Offers MBA degree program; verify university affiliation and specialization details."
+    }
+  ],
+  "official_website": "https://www.eiilm.co.in/",
+  "official_admission_website": "https://www.eiilm.co.in/",
+  "courses": ["MBA (Full-Time)", "Specializations in Finance, Marketing, HR, Business Analytics, Operations"],
+  "eligibility": "Bachelor's degree from a recognized university + CAT / MAT / ATMA / CMAT / JEMAT / Institute test as applicable",
+  "entrance_exams": ["CAT", "MAT", "CMAT", "ATMA", "JEMAT"],
+  "admission_process": "Online/offline application, entrance score review, and GD/PI",
+  "fees": "Verify 2027 MBA fee structure from official EIILM Kolkata website",
+  "hostel_fees": "Verify hostel/accommodation assistance fees from official website",
+  "placement_data": {
+    "placement_year": "Verify latest official EIILM Kolkata placement report",
+    "is_expected_range": false,
+    "notes": "Check official eiilm.co.in placement data during live research"
+  },
+  "scholarships": "Verify merit/need-based fee waivers on official EIILM Kolkata portal",
+  "important_dates_note": "Verify 2027 MBA admission rounds on eiilm.co.in",
+  "sources": ["https://www.eiilm.co.in/"],
+  "last_verified_date": "2026-12-02"
+}

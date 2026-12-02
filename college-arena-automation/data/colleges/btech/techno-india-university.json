@@ -1,0 +1,32 @@
+{
+  "id": "techno-india-university",
+  "category": "btech",
+  "official_name": "Techno India University, West Bengal",
+  "short_name": "Techno India University",
+  "primary_campus": "EM-4, Sector V, Salt Lake, Kolkata",
+  "campuses": [
+    {
+      "campus_name": "Techno India University Main Campus",
+      "location": "Sector V, Salt Lake, Kolkata, West Bengal",
+      "admission_website": "https://www.technoindiauniversity.ac.in/",
+      "notes": "Private university; distinct admission process from Techno Main Salt Lake."
+    }
+  ],
+  "official_website": "https://www.technoindiauniversity.ac.in/",
+  "official_admission_website": "https://www.technoindiauniversity.ac.in/",
+  "courses": ["BTech CSE", "BTech CSE (AI)", "BTech CSE (Cloud Computing)", "BTech ECE", "BTech EE", "BTech ME", "BTech CE", "BTech Biotechnology"],
+  "eligibility": "10+2 with Physics, Chemistry, Mathematics; TNJEE / WBJEE / JEE Main as notified",
+  "entrance_exams": ["TNJEE", "WBJEE", "JEE Main"],
+  "admission_process": "University application portal and TNJEE / national & state entrance exam scores",
+  "fees": "Verify current 2027 BTech fee structure from official Techno India University portal",
+  "hostel_fees": "Verify official hostel charges on university portal",
+  "placement_data": {
+    "placement_year": "Verify latest official placement report",
+    "is_expected_range": false,
+    "notes": "Check official university placement page during live research"
+  },
+  "scholarships": "Merit and state scholarship schemes as per university policy",
+  "important_dates_note": "Verify 2027 TNJEE and university admission dates",
+  "sources": ["https://www.technoindiauniversity.ac.in/"],
+  "last_verified_date": "2026-12-02"
+}

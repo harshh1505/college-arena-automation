@@ -1,0 +1,32 @@
+{
+  "id": "techno-main-salt-lake",
+  "category": "btech",
+  "official_name": "Techno Main Salt Lake",
+  "short_name": "Techno Main Salt Lake",
+  "primary_campus": "EM-4/1, Sector V, Salt Lake, Kolkata",
+  "campuses": [
+    {
+      "campus_name": "Techno Main Salt Lake (MAKAUT affiliated)",
+      "location": "Sector V, Salt Lake, Kolkata, West Bengal",
+      "admission_website": "https://www.ticollege.ac.in/",
+      "notes": "Distinct from Techno India University; affiliated to MAKAUT."
+    }
+  ],
+  "official_website": "https://www.ticollege.ac.in/",
+  "official_admission_website": "https://www.ticollege.ac.in/",
+  "courses": ["BTech CSE", "BTech CSE (AI & ML)", "BTech Data Science", "BTech IT", "BTech ECE", "BTech EE", "BTech ME", "BTech CE"],
+  "eligibility": "10+2 with Physics, Mathematics and Chemistry/Biotech/CS; WBJEE / JEE Main rank as per MAKAUT & WBJEEB norms",
+  "entrance_exams": ["WBJEE", "JEE Main"],
+  "admission_process": "Centralized WBJEEB counselling for WBJEE & JEE Main seats",
+  "fees": "Verify current 2027 BTech fee structure from official Techno Main Salt Lake website",
+  "hostel_fees": "Verify off-campus/partner hostel fees from official admissions office",
+  "placement_data": {
+    "placement_year": "Verify latest official placement report",
+    "is_expected_range": false,
+    "notes": "Check official placement records during live research"
+  },
+  "scholarships": "SVMCM and state/central scholarship schemes for eligible candidates",
+  "important_dates_note": "Follows WBJEEB 2027 counselling and admission calendar",
+  "sources": ["https://www.ticollege.ac.in/", "https://wbjeeb.nic.in/"],
+  "last_verified_date": "2026-12-02"
+}

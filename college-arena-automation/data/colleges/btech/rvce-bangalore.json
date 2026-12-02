@@ -1,0 +1,32 @@
+{
+  "id": "rvce-bangalore",
+  "category": "btech",
+  "official_name": "R.V. College of Engineering (RVCE), Bengaluru",
+  "short_name": "RVCE Bangalore",
+  "primary_campus": "Mysore Road, Bengaluru, Karnataka",
+  "campuses": [
+    {
+      "campus_name": "RVCE Main Campus",
+      "location": "Bengaluru, Karnataka",
+      "admission_website": "https://www.rvce.edu.in/",
+      "notes": "Autonomous engineering college affiliated to VTU; admissions via KCET, COMEDK UGET, and Management quota."
+    }
+  ],
+  "official_website": "https://www.rvce.edu.in/",
+  "official_admission_website": "https://www.rvce.edu.in/",
+  "courses": ["BE CSE", "BE CSE (AI & ML)", "BE CSE (Cyber Security)", "BE ISE", "BE ECE", "BE EEE", "BE Mechanical", "BE Aerospace", "BE Chemical", "BE Biotechnology"],
+  "eligibility": "10+2 with Physics, Mathematics and Chemistry/Biotech/CS; KCET / COMEDK UGET eligibility norms",
+  "entrance_exams": ["KCET", "COMEDK UGET"],
+  "admission_process": "KEA KCET counselling (Karnataka candidates), COMEDK UGET counselling (All-India), and official Management quota",
+  "fees": "Distinct fee structure for KCET, COMEDK, and Management quota; verify 2027 KEA/COMEDK/RVCE official fees",
+  "hostel_fees": "Verify official RVCE hostel fee schedule",
+  "placement_data": {
+    "placement_year": "Verify latest official RVCE placement statistics",
+    "is_expected_range": false,
+    "notes": "Check official rvce.edu.in placement reports during live research"
+  },
+  "scholarships": "State (SSP/NSP) and merit/endowment scholarships as per RVCE norms",
+  "important_dates_note": "Verify 2027 KCET and COMEDK UGET schedules",
+  "sources": ["https://www.rvce.edu.in/", "https://www.comedk.org/", "https://cetonline.karnataka.gov.in/kea/"],
+  "last_verified_date": "2026-12-02"
+}

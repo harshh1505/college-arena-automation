@@ -1,0 +1,32 @@
+{
+  "id": "heritage-institute-of-technology",
+  "category": "btech",
+  "official_name": "Heritage Institute of Technology, Kolkata",
+  "short_name": "Heritage Institute of Technology",
+  "primary_campus": "Anandapur, East Kolkata Township, Kolkata",
+  "campuses": [
+    {
+      "campus_name": "Heritage Institute of Technology Campus",
+      "location": "Anandapur, Kolkata, West Bengal",
+      "admission_website": "https://www.heritageit.edu/",
+      "notes": "Autonomous institute under MAKAUT."
+    }
+  ],
+  "official_website": "https://www.heritageit.edu/",
+  "official_admission_website": "https://www.heritageit.edu/",
+  "courses": ["BTech CSE", "BTech CSE (AI & ML)", "BTech CSE (Data Science)", "BTech IT", "BTech ECE", "BTech EE", "BTech ME", "BTech Chemical", "BTech Civil", "BTech Biotechnology"],
+  "eligibility": "10+2 with Physics, Mathematics, and Chemistry/Biotech/CS; WBJEE / JEE Main as per WBJEEB norms",
+  "entrance_exams": ["WBJEE", "JEE Main"],
+  "admission_process": "WBJEEB centralized counselling and institute admission guidelines",
+  "fees": "Verify current 2027 BTech fee structure from official Heritage Institute of Technology website",
+  "hostel_fees": "Verify hostel fees and availability from official website",
+  "placement_data": {
+    "placement_year": "Verify latest official placement report",
+    "is_expected_range": false,
+    "notes": "Check official Heritage placement statistics during live research"
+  },
+  "scholarships": "Tuition Fee Waiver (TFW) via WBJEEB and state/national scholarships",
+  "important_dates_note": "Verify 2027 WBJEEB counselling schedule",
+  "sources": ["https://www.heritageit.edu/", "https://wbjeeb.nic.in/"],
+  "last_verified_date": "2026-12-02"
+}

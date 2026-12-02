@@ -2,10 +2,11 @@ import { GoogleGenAI } from '@google/genai';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import sharp from 'sharp';
-import { TemplateType } from '../types.js';
+import { PublishCategory, TemplateType } from '../types.js';
 import { AppConfig } from '../utils/config.js';
 import { logger } from '../utils/logger.js';
 import { withRetry } from '../utils/retry.js';
+import { getThemePalette } from './templates/shared.js';
 
 const TEMPLATE_VISUAL_THEMES: Record<TemplateType, string> = {
   college_ranking: 'modern university campus architecture silhouette with subtle glowing geometric grid lines',
@@ -24,24 +25,28 @@ const TEMPLATE_VISUAL_THEMES: Record<TemplateType, string> = {
  * Generates a deterministic deep-navy & electric-blue fallback background
  * using Sharp + SVG when Gemini image generation is unavailable.
  */
-export async function generateFallbackBackground(outputPath: string): Promise<string> {
+export async function generateFallbackBackground(
+  outputPath: string,
+  publishCategory?: PublishCategory
+): Promise<string> {
+  const palette = getThemePalette(publishCategory);
   const svg = `<svg width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#050B18"/>
-        <stop offset="50%" stop-color="#0B1936"/>
-        <stop offset="100%" stop-color="#071124"/>
+        <stop offset="0%" stop-color="${palette.bgDeep}"/>
+        <stop offset="50%" stop-color="${palette.cardBg}"/>
+        <stop offset="100%" stop-color="${palette.bgDeep}"/>
       </linearGradient>
       <radialGradient id="glow1" cx="20%" cy="22%" r="45%">
-        <stop offset="0%" stop-color="#2563EB" stop-opacity="0.28"/>
-        <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+        <stop offset="0%" stop-color="${palette.primaryAccent}" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="${palette.primaryAccent}" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="glow2" cx="85%" cy="78%" r="40%">
-        <stop offset="0%" stop-color="#FACC15" stop-opacity="0.14"/>
-        <stop offset="100%" stop-color="#FACC15" stop-opacity="0"/>
+        <stop offset="0%" stop-color="${palette.highlight}" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="${palette.highlight}" stop-opacity="0"/>
       </radialGradient>
       <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
-        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#38BDF8" stroke-opacity="0.06" stroke-width="1"/>
+        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="${palette.secondaryAccent}" stroke-opacity="0.06" stroke-width="1"/>
       </pattern>
     </defs>
     <rect width="1080" height="1920" fill="url(#bgGrad)"/>
@@ -56,29 +61,37 @@ export async function generateFallbackBackground(outputPath: string): Promise<st
 }
 
 /**
- * Generates a 1080x1920 dark-navy themed background using Gemini image generation,
+ * Generates a 1080x1920 category-themed background using Gemini image generation,
  * darkened with a legibility scrim so programmatic SVG text remains crisp.
  */
 export async function generateBackground(
   templateType: TemplateType,
   topic: string,
   outputPath: string,
-  config: AppConfig
+  config: AppConfig,
+  publishCategory?: PublishCategory
 ): Promise<string> {
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 
   if (!config.geminiApiKey) {
     logger.warn('generateBackground', 'No GEMINI_API_KEY configured; using deterministic fallback background');
-    return generateFallbackBackground(outputPath);
+    return generateFallbackBackground(outputPath, publishCategory);
   }
 
   const theme = TEMPLATE_VISUAL_THEMES[templateType];
+  const palettePrompt =
+    publishCategory === 'mba'
+      ? 'Color palette: premium navy (#071426), rich teal (#0D9488) corporate accents, and subtle warm gold (#F59E0B) highlights. Theme: modern business school / corporate skyline.'
+      : publishCategory === 'news'
+      ? 'Color palette: deep editorial slate-navy (#090D16), subtle crimson (#E11D48) and amber (#F59E0B) broadcast light waves. Theme: modern education news studio.'
+      : 'Color palette: deep navy blue (#060F22), electric blue (#2563EB) engineering accents, and subtle yellow (#FACC15) highlights. Theme: modern engineering campus / technology.';
+
   const prompt = `Create a vertical 9:16 atmospheric background illustration for an educational infographic about "${topic}".
 Visual theme: ${theme}.
-Color palette: deep navy blue (#061024), midnight blue, subtle electric blue (#2563EB) accents, and faint warm gold (#FACC15) highlights.
+${palettePrompt}
 CRITICAL CONSTRAINTS:
 - NO text, NO letters, NO numbers, NO words, NO logos, NO watermarks anywhere in the image.
-- Keep the center area dark, clean, and low-clutter so white and yellow typography placed on top will be highly readable.`;
+- Keep the center area dark, clean, and low-clutter so white and bright typography placed on top will be highly readable.`;
 
   try {
     const rawBuffer = await withRetry(
@@ -135,6 +148,6 @@ CRITICAL CONSTRAINTS:
       'Gemini image generation failed; falling back to deterministic SVG background',
       err
     );
-    return generateFallbackBackground(outputPath);
+    return generateFallbackBackground(outputPath, publishCategory);
   }
 }

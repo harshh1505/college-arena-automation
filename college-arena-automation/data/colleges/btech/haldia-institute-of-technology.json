@@ -1,0 +1,32 @@
+{
+  "id": "haldia-institute-of-technology",
+  "category": "btech",
+  "official_name": "Haldia Institute of Technology",
+  "short_name": "Haldia Institute of Technology",
+  "primary_campus": "Haldia, Purba Medinipur, West Bengal",
+  "campuses": [
+    {
+      "campus_name": "Haldia Institute of Technology Main Campus",
+      "location": "Haldia, West Bengal",
+      "admission_website": "https://hithaldia.ac.in/",
+      "notes": "Autonomous engineering institute in Haldia."
+    }
+  ],
+  "official_website": "https://hithaldia.ac.in/",
+  "official_admission_website": "https://hithaldia.ac.in/",
+  "courses": ["BTech CSE", "BTech CSE (AI & ML)", "BTech Data Science", "BTech Cyber Security", "BTech IT", "BTech ECE", "BTech EE", "BTech ME", "BTech Chemical", "BTech Civil", "BTech Biotechnology", "BTech Food Tech"],
+  "eligibility": "10+2 with Physics, Mathematics & Chemistry/Biotech/CS; WBJEE / JEE Main",
+  "entrance_exams": ["WBJEE", "JEE Main"],
+  "admission_process": "WBJEEB centralized counselling and official institute admission norms",
+  "fees": "Verify current 2027 BTech fee structure from official Haldia Institute of Technology portal",
+  "hostel_fees": "Verify campus hostel charges from official portal",
+  "placement_data": {
+    "placement_year": "Verify latest official placement report",
+    "is_expected_range": false,
+    "notes": "Check official placement report during live research"
+  },
+  "scholarships": "TFW, SVMCM, and eligible central/state scholarships",
+  "important_dates_note": "Verify 2027 WBJEEB and JEE Main schedules",
+  "sources": ["https://hithaldia.ac.in/", "https://wbjeeb.nic.in/"],
+  "last_verified_date": "2026-12-02"
+}

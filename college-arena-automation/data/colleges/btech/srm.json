@@ -1,0 +1,50 @@
+{
+  "id": "srm",
+  "category": "btech",
+  "official_name": "SRM Institute of Science and Technology (SRMIST)",
+  "short_name": "SRM",
+  "primary_campus": "SRM Kattankulathur (Main Campus, Chennai)",
+  "campuses": [
+    {
+      "campus_name": "SRM Kattankulathur (Main Campus)",
+      "location": "Kattankulathur, Chengalpattu, Tamil Nadu",
+      "admission_website": "https://applications.srmist.edu.in/btech",
+      "notes": "Flagship campus; higher SRMJEEE cutoff and distinct fee structure from other campuses."
+    },
+    {
+      "campus_name": "SRM Ramapuram",
+      "location": "Chennai, Tamil Nadu",
+      "admission_website": "https://applications.srmist.edu.in/btech",
+      "notes": "Separate campus in Chennai with campus-specific seat intake and fees."
+    },
+    {
+      "campus_name": "SRM Vadapalani",
+      "location": "Chennai, Tamil Nadu",
+      "admission_website": "https://applications.srmist.edu.in/btech",
+      "notes": "City campus in Chennai."
+    },
+    {
+      "campus_name": "SRM Delhi-NCR (Modinagar)",
+      "location": "Ghaziabad, Uttar Pradesh",
+      "admission_website": "https://applications.srmist.edu.in/btech",
+      "notes": "North India campus with distinct fees and cutoffs."
+    }
+  ],
+  "official_website": "https://www.srmist.edu.in/",
+  "official_admission_website": "https://applications.srmist.edu.in/btech",
+  "courses": ["BTech CSE", "BTech CSE (AI & ML)", "BTech ECE", "BTech Aerospace", "BTech Mechanical", "BTech Biotechnology"],
+  "eligibility": "10+2 with Physics, Mathematics & Chemistry/Biotech/CS; minimum aggregate as per SRMIST 2027 guidelines",
+  "entrance_exams": ["SRMJEEE", "JEE Main (where applicable per SRMIST policy)"],
+  "admission_process": "Online SRMJEEE application, phase-wise exam, and centralized SRM counselling",
+  "fees": "Campus-specific & branch-specific tuition; verify 2027 fee slab on official SRMIST admission portal",
+  "hostel_fees": "Campus-specific AC/Non-AC hostel & mess charges; verify on official SRMIST portal",
+  "placement_data": {
+    "placement_year": "Verify latest official SRMIST placement report",
+    "is_expected_range": false,
+    "notes": "Distinguish Kattankulathur main campus data from other campuses"
+  },
+  "scholarships": "SRMJEEE Founder's Scholarship, Merit Scholarship, and socio-economic/sports scholarships",
+  "important_dates_note": "Verify SRMJEEE 2027 Phase 1, 2, 3 application deadlines",
+  "sources": ["https://www.srmist.edu.in/", "https://applications.srmist.edu.in/btech"],
+  "last_verified_date": "2026-12-02"
+}

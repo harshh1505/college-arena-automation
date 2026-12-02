@@ -36,7 +36,13 @@ export async function generatePoster(
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 
   const bgPath = path.join(config.paths.backgroundsDir, `generated-${slug}.png`);
-  await generateBackground(script.template_type, script.topic, bgPath, config);
+  await generateBackground(
+    script.template_type,
+    script.topic,
+    bgPath,
+    config,
+    script.publish_category
+  );
 
   const logoPath = findCustomLogo(config.paths.brandingDir);
   const svgString = renderPosterSvg(script, Boolean(logoPath));

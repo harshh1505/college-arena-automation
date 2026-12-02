@@ -1,0 +1,38 @@
+{
+  "id": "srm-mba",
+  "category": "mba",
+  "official_name": "SRM Institute of Science and Technology — Faculty of Management (MBA)",
+  "short_name": "SRM MBA",
+  "primary_campus": "SRM Kattankulathur (Main Campus, Chennai)",
+  "campuses": [
+    {
+      "campus_name": "SRM Kattankulathur",
+      "location": "Kattankulathur, Chennai, Tamil Nadu",
+      "admission_website": "https://applications.srmist.edu.in/mba",
+      "notes": "Main campus; higher cutoffs and flagship MBA specializations."
+    },
+    {
+      "campus_name": "SRM Ramapuram / Vadapalani / NCR",
+      "location": "Chennai / Delhi-NCR",
+      "admission_website": "https://applications.srmist.edu.in/mba",
+      "notes": "Separate campuses with distinct fee slabs and seat intake."
+    }
+  ],
+  "official_website": "https://www.srmist.edu.in/",
+  "official_admission_website": "https://applications.srmist.edu.in/mba",
+  "courses": ["MBA (General)", "MBA Banking & Financial Services", "MBA Business Analytics", "MBA Digital Marketing", "MBA Healthcare & Hospital Management"],
+  "eligibility": "Bachelor's degree with minimum 50% aggregate + SRMJEEM / CAT / XAT / MAT / GMAT / NMAT / CMAT / TANCET",
+  "entrance_exams": ["SRMJEEM", "CAT", "XAT", "MAT", "CMAT", "GMAT", "NMAT", "TANCET"],
+  "admission_process": "Online application, entrance test (SRMJEEM or national score), and Personal Interview",
+  "fees": "Campus-specific MBA tuition; verify 2027 fee structure on official SRMIST MBA portal",
+  "hostel_fees": "Campus-specific hostel charges; verify on official SRMIST portal",
+  "placement_data": {
+    "placement_year": "Verify latest official SRMIST MBA placement report",
+    "is_expected_range": false,
+    "notes": "Keep Kattankulathur vs other campuses clearly separated"
+  },
+  "scholarships": "SRMIST merit scholarships for high SRMJEEM/CAT/XAT percentiles",
+  "important_dates_note": "Verify SRMJEEM 2027 Phase 1, 2, 3 dates",
+  "sources": ["https://www.srmist.edu.in/", "https://applications.srmist.edu.in/mba"],
+  "last_verified_date": "2026-12-02"
+}

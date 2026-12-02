@@ -2,10 +2,24 @@ name: College Arena Daily YouTube Shorts
 
 on:
   schedule:
-    # 13:30 UTC = 19:00 IST (7:00 PM IST) every day
+    # 05:30 UTC = 11:00 AM IST -> BTech Admission 2027
+    - cron: '30 5 * * *'
+    # 09:30 UTC = 03:00 PM IST -> MBA Admission 2027
+    - cron: '30 9 * * *'
+    # 13:30 UTC = 07:00 PM IST -> Latest Education News
     - cron: '30 13 * * *'
   workflow_dispatch:
     inputs:
+      category:
+        description: 'Content category to generate and publish'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - 'btech'
+          - 'mba'
+          - 'news'
+          - 'all'
       dry_run:
         description: 'Skip YouTube upload (generate poster + video only)'
         required: false
@@ -15,7 +29,7 @@ on:
           - 'false'
           - 'true'
       force_run:
-        description: 'Run even if a Short was already published today (IST)'
+        description: 'Run even if this category was already published today (IST)'
         required: false
         default: 'false'
         type: choice
@@ -32,17 +46,40 @@ on:
           - 'unlisted'
           - 'private'
 
-concurrency:
-  group: college-arena-daily-shorts
-  cancel-in-progress: false
-
 permissions:
   contents: write
 
 jobs:
+  determine-category:
+    runs-on: ubuntu-latest
+    outputs:
+      category: ${{ steps.resolve.outputs.category }}
+      date_ist: ${{ steps.resolve.outputs.date_ist }}
+    steps:
+      - name: Resolve category and IST date
+        id: resolve
+        run: |
+          DATE_IST=$(TZ="Asia/Kolkata" date +%F)
+          echo "date_ist=${DATE_IST}" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "category=${{ inputs.category || 'all' }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "30 5 * * *" ]; then
+            echo "category=btech" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "30 9 * * *" ]; then
+            echo "category=mba" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "30 13 * * *" ]; then
+            echo "category=news" >> "$GITHUB_OUTPUT"
+          else
+            echo "category=all" >> "$GITHUB_OUTPUT"
+          fi
+
   generate-and-publish:
+    needs: determine-category
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    concurrency:
+      group: college-arena-${{ needs.determine-category.outputs.category }}-${{ needs.determine-category.outputs.date_ist }}
+      cancel-in-progress: false
     defaults:
       run:
         working-directory: college-arena-automation
@@ -80,9 +117,10 @@ jobs:
           YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
           YOUTUBE_PRIVACY_STATUS: ${{ inputs.privacy_status || 'public' }}
+          PUBLISH_CATEGORY: ${{ needs.determine-category.outputs.category }}
         run: npm run validate:env
 
-      - name: Run daily YouTube Shorts pipeline
+      - name: Run YouTube Shorts pipeline (${{ needs.determine-category.outputs.category }})
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SEARCH_API_KEY: ${{ secrets.SEARCH_API_KEY }}
@@ -93,6 +131,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
           FORCE_RUN: ${{ inputs.force_run || 'false' }}
           YOUTUBE_PRIVACY_STATUS: ${{ inputs.privacy_status || 'public' }}
+          PUBLISH_CATEGORY: ${{ needs.determine-category.outputs.category }}
         run: npm start
 
       - name: Collect YouTube Analytics (best-effort)
@@ -106,16 +145,16 @@ jobs:
         run: npm run analytics
 
       - name: Commit and push updated publishing history
-        if: ${{ success() && (inputs.dry_run || 'false') != 'true' }}
+        if: ${{ always() && (inputs.dry_run || 'false') != 'true' }}
         run: |
           git config user.name "college-arena-bot"
           git config user.email "college-arena-bot@users.noreply.github.com"
-          git add history/published_topics.json history/published_videos.json history/analytics.json assets/music/licenses.json
+          git add history/*.json assets/music/licenses.json
           if git diff --staged --quiet; then
             echo "No history changes to commit."
             exit 0
           fi
-          git commit -m "chore(history): record daily Short [skip ci]"
+          git commit -m "chore(history): record ${{ needs.determine-category.outputs.category }} Short [skip ci]"
           for i in 1 2 3; do
             if git pull --rebase origin main && git push origin HEAD:main; then
               echo "History pushed successfully."
@@ -131,7 +170,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: college-arena-run-${{ github.run_number }}
+          name: college-arena-${{ needs.determine-category.outputs.category }}-${{ github.run_number }}
           retention-days: 14
           path: |
             college-arena-automation/output/

@@ -1,0 +1,44 @@
+{
+  "id": "imi-campuses",
+  "category": "mba",
+  "official_name": "International Management Institute (IMI) — Delhi, Kolkata & Bhubaneswar",
+  "short_name": "IMI (Delhi / Kolkata / Bhubaneswar)",
+  "primary_campus": "IMI Delhi / IMI Kolkata / IMI Bhubaneswar (Independent Campuses)",
+  "campuses": [
+    {
+      "campus_name": "IMI New Delhi",
+      "location": "Qutab Institutional Area, New Delhi",
+      "admission_website": "https://www.imi.edu/",
+      "notes": "Flagship campus; accepts CAT & GMAT only (verify 2027); separate cutoffs, fees, and placements."
+    },
+    {
+      "campus_name": "IMI Kolkata",
+      "location": "Alipore, Kolkata, West Bengal",
+      "admission_website": "https://www.imi-k.edu.in/",
+      "notes": "Accepts CAT, XAT, CMAT, GMAT (verify 2027); distinct fees and placements from IMI Delhi."
+    },
+    {
+      "campus_name": "IMI Bhubaneswar",
+      "location": "Gothapatna, Bhubaneswar, Odisha",
+      "admission_website": "https://www.imibh.edu.in/",
+      "notes": "Accepts CAT, XAT, CMAT, GMAT (verify 2027); distinct fees and placements."
+    }
+  ],
+  "official_website": "https://www.imi.edu/",
+  "official_admission_website": "https://www.imi.edu/",
+  "courses": ["PGDM", "PGDM (HRM)", "PGDM (B&FS)"],
+  "eligibility": "Bachelor's degree with minimum 50% marks; campus-specific entrance exam rules apply",
+  "entrance_exams": ["CAT", "XAT (Kolkata/Bhubaneswar)", "CMAT (Kolkata/Bhubaneswar)", "GMAT"],
+  "admission_process": "Common or campus-specific PGDM application + Personal Assessment / Interview",
+  "fees": "Each IMI campus has its own fee structure — never mix IMI Delhi, Kolkata, and Bhubaneswar fees",
+  "hostel_fees": "Campus-specific hostel charges; verify on respective campus website",
+  "placement_data": {
+    "placement_year": "Verify latest official placement report per campus",
+    "is_expected_range": false,
+    "notes": "STRICT: Never mix placement figures between IMI Delhi, IMI Kolkata, and IMI Bhubaneswar"
+  },
+  "scholarships": "Campus-specific merit and financial-aid scholarships",
+  "important_dates_note": "Verify 2027 PGDM application deadlines for each IMI campus",
+  "sources": ["https://www.imi.edu/", "https://www.imi-k.edu.in/", "https://www.imibh.edu.in/"],
+  "last_verified_date": "2026-12-02"
+}

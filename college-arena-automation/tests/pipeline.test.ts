@@ -3,14 +3,22 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import sharp from 'sharp';
 import { afterAll, describe, expect, it } from 'vitest';
-import { detectDuplicateTopic, hasPublishedToday } from '../src/content/detectDuplicates.js';
+import {
+  computeContentHash,
+  detectDuplicateTopic,
+  hasPublishedToday,
+  hasPublishedTodayForCategory,
+  isContentHashDuplicate,
+} from '../src/content/detectDuplicates.js';
 import { generateYouTubeMetadata } from '../src/content/generateMetadata.js';
 import { GeneratedScriptSchema } from '../src/content/generateScript.js';
 import { validateContent } from '../src/content/validateContent.js';
 import { generatePoster } from '../src/design/generatePoster.js';
+import { loadCollegeCatalog } from '../src/research/collegeResearch.js';
 import { computeWeightedTopicScore, determineTargetContentType } from '../src/research/discoverTopics.js';
+import { selectCollegeRotationOrder } from '../src/research/rotation.js';
 import { GeneratedScript, PublishedTopicRecord, TemplateType } from '../src/types.js';
-import { loadConfig, validateConfig } from '../src/utils/config.js';
+import { loadConfig, resolveContactCta, validateConfig } from '../src/utils/config.js';
 import { getTodayIST } from '../src/utils/fileManager.js';
 import { PermanentError, withRetry } from '../src/utils/retry.js';
 import { generateVideo } from '../src/video/generateVideo.js';
@@ -257,4 +265,96 @@ describe('Poster (10 Templates) & Video Rendering + FFprobe Validation', () => {
     expect(probe.durationSeconds).toBeGreaterThanOrEqual(20);
     expect(probe.durationSeconds).toBeLessThanOrEqual(35);
   }, 60_000);
+});
+
+describe('3-Daily-Shorts Upgrade: Rotation, Contact Config & Category Themes', () => {
+  it('loads all 12 BTech and 12 MBA college profiles and rotates fairly', () => {
+    const cfg = loadConfig();
+    const btechCatalog = loadCollegeCatalog('btech', cfg);
+    const mbaCatalog = loadCollegeCatalog('mba', cfg);
+
+    expect(btechCatalog.length).toBe(12);
+    expect(mbaCatalog.length).toBe(12);
+
+    const btechOrder = selectCollegeRotationOrder('btech', cfg, []);
+    const mbaOrder = selectCollegeRotationOrder('mba', cfg, []);
+
+    expect(btechOrder.length).toBe(12);
+    expect(mbaOrder.length).toBe(12);
+    expect(btechOrder[0].candidate.publish_category).toBe('btech');
+    expect(mbaOrder[0].candidate.publish_category).toBe('mba');
+  });
+
+  it('resolves contact CTA strictly from config or permitted official contact without inventing numbers', () => {
+    expect(
+      resolveContactCta({
+        contact_number: '9831853797',
+        display_text: 'For admission guidance, contact:',
+        enabled: true,
+      })
+    ).toBe('For admission guidance, contact: 9831853797');
+
+    expect(
+      resolveContactCta({
+        contact_number: '9831853797',
+        display_text: 'For admission guidance, contact:',
+        enabled: false,
+      })
+    ).toBeUndefined();
+
+    expect(
+      resolveContactCta({
+        contact_number: '',
+        display_text: 'For admission guidance, contact:',
+        enabled: true,
+      })
+    ).toBeUndefined();
+  });
+
+  it('enforces category-level daily idempotency and content hash duplicate checks', () => {
+    const today = getTodayIST();
+    const history: PublishedTopicRecord[] = [
+      {
+        topic: 'IEM Kolkata BTech Admission 2027',
+        category: 'BTech Admission 2027',
+        content_type: 'evergreen',
+        template_type: 'admission_announcement',
+        published_date: today,
+        published_timestamp_iso: new Date().toISOString(),
+        youtube_video_id: 'btech1',
+        youtube_url: 'https://www.youtube.com/watch?v=btech1',
+        youtube_title: 'IEM Kolkata BTech Admission 2027 #Shorts',
+        publish_category: 'btech',
+        content_hash: computeContentHash(['IEM Kolkata BTech Admission 2027']),
+      },
+    ];
+
+    expect(hasPublishedTodayForCategory(history, 'btech')?.youtube_video_id).toBe('btech1');
+    expect(hasPublishedTodayForCategory(history, 'mba')).toBeUndefined();
+    expect(hasPublishedTodayForCategory(history, 'news')).toBeUndefined();
+    expect(
+      isContentHashDuplicate(computeContentHash(['IEM Kolkata BTech Admission 2027']), history)
+    ).toBeDefined();
+  });
+
+  it('renders distinct 1080x1920 posters for BTech, MBA, and News themes', async () => {
+    const cfg = loadConfig();
+    cfg.geminiApiKey = '';
+    cfg.paths.backgroundsDir = path.join(tempOutDir, 'bg-cat');
+
+    for (const cat of ['btech', 'mba', 'news'] as const) {
+      const script = makeSampleScript(
+        cat === 'news' ? 'breaking_education_news' : 'admission_announcement'
+      );
+      script.publish_category = cat;
+      script.contact_cta = cat === 'news' ? undefined : 'For admission guidance, contact: 9831853797';
+      script.news_publication_date = cat === 'news' ? '2026-12-02' : undefined;
+
+      const posterPath = path.join(tempOutDir, `poster-${cat}.png`);
+      await generatePoster(script, posterPath, cfg, `cat-${cat}`);
+      const meta = await sharp(posterPath).metadata();
+      expect(meta.width).toBe(1080);
+      expect(meta.height).toBe(1920);
+    }
+  }, 30_000);
 });

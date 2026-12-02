@@ -1,0 +1,32 @@
+{
+  "id": "bibs-kolkata",
+  "category": "mba",
+  "official_name": "Bengal Institute of Business Studies (BIBS), Kolkata",
+  "short_name": "BIBS Kolkata",
+  "primary_campus": "Lake View Road, Kolkata",
+  "campuses": [
+    {
+      "campus_name": "BIBS Kolkata",
+      "location": "Kolkata, West Bengal",
+      "admission_website": "https://www.bibs.co.in/",
+      "notes": "MBA programs affiliated to Vidyasagar University / AICTE approved."
+    }
+  ],
+  "official_website": "https://www.bibs.co.in/",
+  "official_admission_website": "https://www.bibs.co.in/",
+  "courses": ["MBA (General)", "MBA Business Analytics & Data Science", "MBA Digital Marketing", "MBA Financial Management", "MBA Supply Chain"],
+  "eligibility": "Bachelor's degree from recognized university + CAT / XAT / MAT / CMAT / BIBSAT",
+  "entrance_exams": ["CAT", "XAT", "MAT", "CMAT", "BIBSAT"],
+  "admission_process": "Online application, entrance score / BIBSAT, and Personal Interview",
+  "fees": "Verify 2027 MBA fee structure from official BIBS Kolkata portal",
+  "hostel_fees": "Verify accommodation/hostel charges from official BIBS portal",
+  "placement_data": {
+    "placement_year": "Verify latest official BIBS Kolkata placement report",
+    "is_expected_range": false,
+    "notes": "Check official bibs.co.in placement data during live research"
+  },
+  "scholarships": "Verify merit scholarships on bibs.co.in",
+  "important_dates_note": "Verify 2027 BIBSAT and MBA admission cycles",
+  "sources": ["https://www.bibs.co.in/"],
+  "last_verified_date": "2026-12-02"
+}

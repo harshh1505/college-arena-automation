@@ -1,0 +1,38 @@
+{
+  "id": "great-lakes",
+  "category": "mba",
+  "official_name": "Great Lakes Institute of Management (Chennai & Gurgaon)",
+  "short_name": "Great Lakes",
+  "primary_campus": "Great Lakes Chennai / Great Lakes Gurgaon",
+  "campuses": [
+    {
+      "campus_name": "Great Lakes Chennai",
+      "location": "Manamai, Chennai, Tamil Nadu",
+      "admission_website": "https://www.greatlakes.edu.in/chennai/",
+      "notes": "Flagship campus; offers 1-year PGPM (with work ex) and 2-year PGDM."
+    },
+    {
+      "campus_name": "Great Lakes Gurgaon",
+      "location": "Bilaspur Tauru Road, Gurugram, Haryana",
+      "admission_website": "https://www.greatlakes.edu.in/gurgaon/",
+      "notes": "Delhi-NCR campus; offers 1-year PGPM and 2-year PGDM with distinct fees & placements."
+    }
+  ],
+  "official_website": "https://www.greatlakes.edu.in/",
+  "official_admission_website": "https://www.greatlakes.edu.in/",
+  "courses": ["PGDM (2-Year)", "PGPM (1-Year for experienced professionals)"],
+  "eligibility": "Bachelor's degree with consistent academic record + CAT / XAT / GMAT / NMAT (program & campus specific)",
+  "entrance_exams": ["CAT", "XAT", "GMAT", "NMAT (for PGDM where applicable)"],
+  "admission_process": "Online application, entrance score shortlisting, and Personal Interview",
+  "fees": "Campus & program specific (PGDM vs PGPM, Chennai vs Gurgaon); verify 2027 fees on greatlakes.edu.in",
+  "hostel_fees": "Verify residential hostel charges on official Great Lakes portal",
+  "placement_data": {
+    "placement_year": "Verify latest official Great Lakes placement report per campus & program",
+    "is_expected_range": false,
+    "notes": "Distinguish PGPM vs PGDM and Chennai vs Gurgaon"
+  },
+  "scholarships": "Merit & Diversity scholarships as per Great Lakes policy",
+  "important_dates_note": "Verify 2027 Cycle 1, 2, 3, 4 deadlines on greatlakes.edu.in",
+  "sources": ["https://www.greatlakes.edu.in/"],
+  "last_verified_date": "2026-12-02"
+}

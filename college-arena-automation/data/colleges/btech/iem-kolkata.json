@@ -1,0 +1,32 @@
+{
+  "id": "iem-kolkata",
+  "category": "btech",
+  "official_name": "Institute of Engineering & Management (IEM), Kolkata",
+  "short_name": "IEM Kolkata",
+  "primary_campus": "Salt Lake Sector V, Kolkata",
+  "campuses": [
+    {
+      "campus_name": "IEM Salt Lake (Management House / Gurukul / Ashram)",
+      "location": "Salt Lake Sector V, Kolkata, West Bengal",
+      "admission_website": "https://iem.edu.in/admission/",
+      "notes": "Autonomous engineering campus in Salt Lake; do not confuse with IEM Newtown (UEM Kolkata)."
+    }
+  ],
+  "official_website": "https://iem.edu.in/",
+  "official_admission_website": "https://iem.edu.in/admission/",
+  "courses": ["BTech CSE", "BTech CSE (AI & ML)", "BTech IT", "BTech ECE", "BTech EE", "BTech ME"],
+  "eligibility": "10+2 with Physics, Chemistry, Mathematics; WBJEE / JEE Main / IEMJEE as per official notification",
+  "entrance_exams": ["WBJEE", "JEE Main", "IEMJEE"],
+  "admission_process": "WBJEE counselling and official institute-level / IEMJEE admission process as notified",
+  "fees": "Verify current 2027 BTech tuition structure from official IEM Kolkata admission portal",
+  "hostel_fees": "Verify current hostel availability and charges from official IEM Kolkata portal",
+  "placement_data": {
+    "placement_year": "Verify latest official placement report",
+    "is_expected_range": false,
+    "notes": "Check official IEM Kolkata placement cell report during live research"
+  },
+  "scholarships": "West Bengal government scholarships (SVMCM, Oasis) and institutional merit schemes as applicable",
+  "important_dates_note": "Verify 2027 WBJEE, JEE Main, and IEMJEE official schedules",
+  "sources": ["https://iem.edu.in/", "https://iem.edu.in/admission/", "https://wbjeeb.nic.in/"],
+  "last_verified_date": "2026-12-02"
+}

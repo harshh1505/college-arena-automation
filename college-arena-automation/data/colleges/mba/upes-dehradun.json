@@ -1,0 +1,32 @@
+{
+  "id": "upes-dehradun",
+  "category": "mba",
+  "official_name": "UPES Dehradun — School of Business",
+  "short_name": "UPES Dehradun",
+  "primary_campus": "Bidholi / Kandoli Campus, Dehradun",
+  "campuses": [
+    {
+      "campus_name": "UPES Dehradun (School of Business)",
+      "location": "Dehradun, Uttarakhand",
+      "admission_website": "https://www.upes.ac.in/school-of-business",
+      "notes": "Known for domain-focused MBAs (Oil & Gas, Power, Aviation, Logistics, Business Analytics, Finance, Marketing)."
+    }
+  ],
+  "official_website": "https://www.upes.ac.in/",
+  "official_admission_website": "https://www.upes.ac.in/admissions",
+  "courses": ["MBA (Oil & Gas)", "MBA (Power Management)", "MBA (Logistics & Supply Chain)", "MBA (Business Analytics)", "MBA (Finance / Marketing / HR)"],
+  "eligibility": "Minimum 50% in Class 10, 12, and Graduation + UPESMET / CAT / XAT / MAT / CMAT / NMAT / GMAT",
+  "entrance_exams": ["UPESMET", "CAT", "XAT", "MAT", "CMAT", "NMAT", "GMAT"],
+  "admission_process": "Online application, UPESMET or national entrance exam exemption, and Personal Interview",
+  "fees": "Verify 2027 MBA specialization-wise tuition fees on upes.ac.in",
+  "hostel_fees": "Verify Dehradun campus hostel charges on upes.ac.in",
+  "placement_data": {
+    "placement_year": "Verify latest official UPES School of Business placement report",
+    "is_expected_range": false,
+    "notes": "Check official upes.ac.in placement report during live research"
+  },
+  "scholarships": "Merit scholarships, Uttarakhand domicile concession, and girl-student scholarships",
+  "important_dates_note": "Verify 2027 UPESMET and MBA admission dates",
+  "sources": ["https://www.upes.ac.in/", "https://www.upes.ac.in/school-of-business"],
+  "last_verified_date": "2026-12-02"
+}

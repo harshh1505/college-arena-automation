@@ -1,0 +1,44 @@
+{
+  "id": "imt-campuses",
+  "category": "mba",
+  "official_name": "Institute of Management Technology (IMT) — Ghaziabad, Nagpur & Hyderabad",
+  "short_name": "IMT (Ghaziabad / Nagpur / Hyderabad)",
+  "primary_campus": "IMT Ghaziabad / IMT Nagpur / IMT Hyderabad (Independent Campuses)",
+  "campuses": [
+    {
+      "campus_name": "IMT Ghaziabad",
+      "location": "Ghaziabad, Delhi-NCR, UP",
+      "admission_website": "https://www.imt.edu/",
+      "notes": "Flagship campus; accepts CAT, XAT, GMAT only (no CMAT/MAT); distinct fees, cutoffs & placements."
+    },
+    {
+      "campus_name": "IMT Nagpur",
+      "location": "Nagpur, Maharashtra",
+      "admission_website": "https://www.imtnagpur.ac.in/",
+      "notes": "Accepts CAT, XAT, CMAT, GMAT (verify 2027); separate fee structure and placements."
+    },
+    {
+      "campus_name": "IMT Hyderabad",
+      "location": "Hyderabad, Telangana",
+      "admission_website": "https://www.imthyderabad.edu.in/",
+      "notes": "Accepts CAT, XAT, CMAT, GMAT (verify 2027); separate fee structure and placements."
+    }
+  ],
+  "official_website": "https://www.imt.edu/",
+  "official_admission_website": "https://www.imt.edu/",
+  "courses": ["PGDM", "PGDM Marketing", "PGDM Finance", "PGDM BFS", "PGDM DCP"],
+  "eligibility": "Bachelor's degree with minimum 50% marks; campus-specific entrance exam rules apply",
+  "entrance_exams": ["CAT", "XAT", "GMAT", "CMAT (Nagpur & Hyderabad only)"],
+  "admission_process": "Common IMT application portal + Critical Thinking / Personal Interview",
+  "fees": "Each IMT campus has distinct total fees — never mix Ghaziabad, Nagpur, and Hyderabad fees",
+  "hostel_fees": "Residential program fees vary by campus; verify on official campus portals",
+  "placement_data": {
+    "placement_year": "Verify latest official placement report per IMT campus",
+    "is_expected_range": false,
+    "notes": "STRICT: Never mix placement figures between IMT Ghaziabad, IMT Nagpur, and IMT Hyderabad"
+  },
+  "scholarships": "Campus-specific merit & TFW scholarships",
+  "important_dates_note": "Verify 2027 IMT common & campus-specific deadlines",
+  "sources": ["https://www.imt.edu/", "https://www.imtnagpur.ac.in/", "https://www.imthyderabad.edu.in/"],
+  "last_verified_date": "2026-12-02"
+}

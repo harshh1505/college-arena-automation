@@ -4,7 +4,12 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { promisify } from 'node:util';
 import { GeneratedScript, PublishedVideoRecord } from '../types.js';
-import { COLORS, escapeXml, MANDATORY_PHONE_CTA, wrapText } from '../design/templates/shared.js';
+import {
+  escapeXml,
+  getThemePalette,
+  ThemePalette,
+  wrapText,
+} from '../design/templates/shared.js';
 import { AppConfig } from '../utils/config.js';
 import { logger } from '../utils/logger.js';
 import { withRetry } from '../utils/retry.js';
@@ -18,17 +23,18 @@ function renderOverlayBannerPng(
   text: string,
   accentColor: string,
   outPath: string,
-  fontFiles: string[]
+  fontFiles: string[],
+  palette: ThemePalette
 ): void {
   const lines = wrapText(text, 34, 2);
   const svg = `<svg width="960" height="150" viewBox="0 0 960 150" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0" y="0" width="960" height="150" rx="22" fill="${COLORS.navyDeep}" fill-opacity="0.92" stroke="${accentColor}" stroke-width="3"/>
+    <rect x="0" y="0" width="960" height="150" rx="22" fill="${palette.bgDeep}" fill-opacity="0.92" stroke="${accentColor}" stroke-width="3"/>
     <rect x="20" y="18" width="210" height="32" rx="8" fill="${accentColor}"/>
-    <text x="125" y="40" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="900" fill="${COLORS.navyDeep}" text-anchor="middle">${escapeXml(badge.toUpperCase())}</text>
+    <text x="125" y="40" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="900" fill="${palette.bgDeep}" text-anchor="middle">${escapeXml(badge.toUpperCase())}</text>
     ${lines
       .map(
         (line, idx) =>
-          `<text x="24" y="${88 + idx * 36}" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="28" font-weight="800" fill="${COLORS.white}">${escapeXml(line)}</text>`
+          `<text x="24" y="${88 + idx * 36}" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="28" font-weight="800" fill="${palette.white}">${escapeXml(line)}</text>`
       )
       .join('\n')}
   </svg>`;
@@ -89,20 +95,24 @@ export async function generateVideo(
         .map((f) => path.join(config.paths.fontsDir, f))
     : [];
 
+  const palette = getThemePalette(script.publish_category);
   const hookOverlay = path.join(tempDir, 'hook.png');
   const statOverlay = path.join(tempDir, 'stat.png');
   const ctaOverlay = path.join(tempDir, 'cta.png');
 
-  renderOverlayBannerPng('01 • HOOK', script.hook, COLORS.yellow, hookOverlay, fontFiles);
+  renderOverlayBannerPng('01 • HOOK', script.hook, palette.highlight, hookOverlay, fontFiles, palette);
   const topStat = script.statistics[0];
   renderOverlayBannerPng(
     'KEY FACT',
     topStat ? `${topStat.label}: ${topStat.value}` : script.opening,
-    COLORS.skyBlue,
+    palette.secondaryAccent,
     statOverlay,
-    fontFiles
+    fontFiles,
+    palette
   );
-  renderOverlayBannerPng('ADMISSION GUIDANCE', MANDATORY_PHONE_CTA, COLORS.yellow, ctaOverlay, fontFiles);
+  const ctaLabel = script.contact_cta ? 'ADMISSION GUIDANCE' : 'COLLEGE ARENA';
+  const ctaText = script.contact_cta || script.cta;
+  renderOverlayBannerPng(ctaLabel, ctaText, palette.highlight, ctaOverlay, fontFiles, palette);
 
   const ffmpeg = getFfmpegPath();
 
@@ -114,9 +124,9 @@ export async function generateVideo(
     `[bg][2:v]overlay=x=60:y=1838:enable='between(t,0.3,3.2)'[v1]`,
     `[v1][3:v]overlay=x=60:y=1838:enable='between(t,8.0,15.5)'[v2]`,
     `[v2][4:v]overlay=x=60:y=1838:enable='between(t,${Math.max(16, durationSeconds - 6)},${durationSeconds})'[v3]`,
-    // Animated bottom progress bar (electric blue track + yellow progress)
-    `[v3]drawbox=x=0:y=1906:w=1080:h=14:color=#1E3A8A@0.75:t=fill[v4]`,
-    `[v4]drawbox=x=0:y=1906:w='min(1080,trunc(1080*t/${durationSeconds}))':h=14:color=#FACC15@0.95:t=fill[vout]`,
+    // Animated bottom progress bar (theme border track + highlight progress)
+    `[v3]drawbox=x=0:y=1906:w=1080:h=14:color=${palette.border}@0.75:t=fill[v4]`,
+    `[v4]drawbox=x=0:y=1906:w='min(1080,trunc(1080*t/${durationSeconds}))':h=14:color=${palette.highlight}@0.95:t=fill[vout]`,
     // Audio normalization + fade-in/out
     `[1:a]${buildAudioFilter(durationSeconds, false)}[aout]`,
   ].join(';');

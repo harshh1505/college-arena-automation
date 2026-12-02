@@ -1,4 +1,5 @@
-import { PublishedTopicRecord } from '../types.js';
+import * as crypto from 'node:crypto';
+import { PublishCategory, PublishedTopicRecord } from '../types.js';
 import { getTodayIST } from '../utils/fileManager.js';
 
 const STOP_WORDS = new Set([
@@ -85,4 +86,37 @@ export function hasPublishedToday(
 ): PublishedTopicRecord | undefined {
   const todayIST = getTodayIST(referenceDate);
   return history.find((record) => record.published_date === todayIST);
+}
+
+export function hasPublishedTodayForCategory(
+  history: PublishedTopicRecord[],
+  category: PublishCategory,
+  referenceDate: Date = new Date()
+): PublishedTopicRecord | undefined {
+  const todayIST = getTodayIST(referenceDate);
+  return history.find((record) => {
+    if (record.published_date !== todayIST) return false;
+    if (record.publish_category) {
+      return record.publish_category === category;
+    }
+    // Legacy record compatibility before publish_category was introduced
+    if (category === 'news') return record.content_type === 'news';
+    if (category === 'mba') return record.category.toLowerCase().includes('mba');
+    return record.category.toLowerCase().includes('btech') || record.category.toLowerCase().includes('engineering');
+  });
+}
+
+export function computeContentHash(parts: string[]): string {
+  const normalized = parts
+    .map((p) => p.trim().toLowerCase().replace(/\s+/g, ' '))
+    .filter(Boolean)
+    .join('|');
+  return crypto.createHash('sha256').update(normalized).digest('hex').slice(0, 16);
+}
+
+export function isContentHashDuplicate(
+  contentHash: string,
+  history: PublishedTopicRecord[]
+): PublishedTopicRecord | undefined {
+  return history.find((r) => r.content_hash && r.content_hash === contentHash);
 }

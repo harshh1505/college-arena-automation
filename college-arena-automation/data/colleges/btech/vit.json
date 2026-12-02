@@ -1,0 +1,50 @@
+{
+  "id": "vit",
+  "category": "btech",
+  "official_name": "Vellore Institute of Technology (VIT)",
+  "short_name": "VIT",
+  "primary_campus": "VIT Vellore",
+  "campuses": [
+    {
+      "campus_name": "VIT Vellore",
+      "location": "Vellore, Tamil Nadu",
+      "admission_website": "https://viteee.vit.ac.in/",
+      "notes": "Main campus; highest VITEEE rank demand and distinct fee category slabs (Category 1-5)."
+    },
+    {
+      "campus_name": "VIT Chennai",
+      "location": "Chennai, Tamil Nadu",
+      "admission_website": "https://viteee.vit.ac.in/",
+      "notes": "Second major campus under VIT Vellore deemed university."
+    },
+    {
+      "campus_name": "VIT-AP",
+      "location": "Amaravati, Andhra Pradesh",
+      "admission_website": "https://viteee.vit.ac.in/",
+      "notes": "State private university campus in AP; distinct fee structure and counselling."
+    },
+    {
+      "campus_name": "VIT Bhopal",
+      "location": "Bhopal, Madhya Pradesh",
+      "admission_website": "https://viteee.vit.ac.in/",
+      "notes": "State private university campus in MP; distinct fee structure and counselling."
+    }
+  ],
+  "official_website": "https://vit.ac.in/",
+  "official_admission_website": "https://viteee.vit.ac.in/",
+  "courses": ["BTech CSE", "BTech CSE (AI & ML)", "BTech CSE (Data Science)", "BTech IT", "BTech ECE", "BTech EEE", "BTech Mechanical", "BTech Biotechnology"],
+  "eligibility": "10+2 with Physics, Chemistry, Mathematics/Biology (PCM for most BTech); minimum aggregate as per VITEEE 2027 brochure",
+  "entrance_exams": ["VITEEE"],
+  "admission_process": "VITEEE 2027 computer-based test followed by rank-based online counselling and fee category allotment",
+  "fees": "Category-wise tuition (Category 1 to 5) varies by campus and branch; verify 2027 VITEEE brochure",
+  "hostel_fees": "Campus-specific hostel & mess fees; verify on official VIT portal",
+  "placement_data": {
+    "placement_year": "Verify latest official VIT Career Development Centre (CDC) placement report",
+    "is_expected_range": false,
+    "notes": "Keep VIT Vellore vs VIT Chennai data clearly attributed"
+  },
+  "scholarships": "GV School Development Programme (VITEEE rank-based tuition waiver)",
+  "important_dates_note": "Verify VITEEE 2027 registration deadline, exam dates, and counselling schedule",
+  "sources": ["https://vit.ac.in/", "https://viteee.vit.ac.in/"],
+  "last_verified_date": "2026-12-02"
+}

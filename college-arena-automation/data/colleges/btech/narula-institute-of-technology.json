@@ -1,0 +1,32 @@
+{
+  "id": "narula-institute-of-technology",
+  "category": "btech",
+  "official_name": "Narula Institute of Technology, Agarpara",
+  "short_name": "Narula Institute of Technology",
+  "primary_campus": "Agarpara, Kolkata",
+  "campuses": [
+    {
+      "campus_name": "Narula Institute of Technology (JIS Group)",
+      "location": "Agarpara, Kolkata, West Bengal",
+      "admission_website": "https://www.nit.ac.in/",
+      "notes": "Autonomous institute under MAKAUT."
+    }
+  ],
+  "official_website": "https://www.nit.ac.in/",
+  "official_admission_website": "https://www.nit.ac.in/",
+  "courses": ["BTech CSE", "BTech CSE (AI & ML)", "BTech IT", "BTech ECE", "BTech EE", "BTech ME", "BTech Civil", "BTech EIE"],
+  "eligibility": "10+2 with Physics, Mathematics & Chemistry/CS/Biotech; WBJEE / JEE Main / CEE-AMPAI",
+  "entrance_exams": ["WBJEE", "JEE Main", "CEE-AMPAI"],
+  "admission_process": "WBJEEB counselling and CEE-AMPAI / institute admission guidelines",
+  "fees": "Verify current 2027 BTech fee structure from official Narula Institute of Technology website",
+  "hostel_fees": "Verify hostel fees from official institute website",
+  "placement_data": {
+    "placement_year": "Verify latest official placement report",
+    "is_expected_range": false,
+    "notes": "Check official placement records during live research"
+  },
+  "scholarships": "SVMCM, TFW, and JIS Group / state scholarships",
+  "important_dates_note": "Verify 2027 WBJEE, JEE Main, and CEE-AMPAI dates",
+  "sources": ["https://www.nit.ac.in/", "https://wbjeeb.nic.in/"],
+  "last_verified_date": "2026-12-02"
+}

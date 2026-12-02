@@ -1,0 +1,32 @@
+{
+  "id": "kiit",
+  "category": "btech",
+  "official_name": "Kalinga Institute of Industrial Technology (KIIT) Deemed to be University",
+  "short_name": "KIIT Bhubaneswar",
+  "primary_campus": "KIIT Bhubaneswar, Odisha",
+  "campuses": [
+    {
+      "campus_name": "KIIT Bhubaneswar",
+      "location": "Bhubaneswar, Odisha",
+      "admission_website": "https://kiitee.kiit.ac.in/",
+      "notes": "Main and integrated university campus in Bhubaneswar."
+    }
+  ],
+  "official_website": "https://kiit.ac.in/",
+  "official_admission_website": "https://kiitee.kiit.ac.in/",
+  "courses": ["BTech CSE", "BTech CSSE", "BTech CSCE", "BTech IT", "BTech ECE", "BTech EE", "BTech Mechanical", "BTech Civil", "BTech Aerospace"],
+  "eligibility": "10+2 with Physics, Chemistry, Mathematics (minimum 60% aggregate as per KIITEE norms)",
+  "entrance_exams": ["KIITEE"],
+  "admission_process": "KIITEE 2027 online entrance exam (no application fee historically; verify 2027 notification) and online counselling",
+  "fees": "Verify current 2027 BTech semester tuition and institutional fees on kiitee.kiit.ac.in",
+  "hostel_fees": "Verify AC/Non-AC hostel and mess charges on official KIIT portal",
+  "placement_data": {
+    "placement_year": "Verify latest official KIIT placement report",
+    "is_expected_range": false,
+    "notes": "Check official KIIT placement cell statistics during live research"
+  },
+  "scholarships": "Pradyumna Bal Memorial Scholarship, KIITEE Merit Scholarship, and Poverty-Cum-Merit Scholarship",
+  "important_dates_note": "Verify KIITEE 2027 Phase 1, 2, 3 dates",
+  "sources": ["https://kiit.ac.in/", "https://kiitee.kiit.ac.in/"],
+  "last_verified_date": "2026-12-02"
+}

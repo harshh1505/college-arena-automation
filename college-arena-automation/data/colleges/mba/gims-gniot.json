@@ -1,0 +1,32 @@
+{
+  "id": "gims-gniot",
+  "category": "mba",
+  "official_name": "GNIOT Institute of Management Studies (GIMS), Greater Noida",
+  "short_name": "GIMS GNIOT",
+  "primary_campus": "Greater Noida, Uttar Pradesh",
+  "campuses": [
+    {
+      "campus_name": "GIMS Greater Noida (PGDM)",
+      "location": "Knowledge Park II, Greater Noida, UP",
+      "admission_website": "https://www.gims.net.in/",
+      "notes": "Autonomous PGDM institute under GNIOT Group; distinct from GNIOT MBA (AKTU affiliated)."
+    }
+  ],
+  "official_website": "https://www.gims.net.in/",
+  "official_admission_website": "https://www.gims.net.in/",
+  "courses": ["PGDM (AICTE Approved)", "Specializations in Marketing, Finance, HR, Operations, Business Analytics, IT"],
+  "eligibility": "Bachelor's degree with minimum 50% marks (45% for reserved categories) + valid CAT/XAT/CMAT/MAT/GMAT/GIMS Aptitude Test",
+  "entrance_exams": ["CAT", "XAT", "CMAT", "MAT", "GMAT"],
+  "admission_process": "Online application, entrance score evaluation, and GD/PI selection rounds",
+  "fees": "Verify 2027 PGDM total fee structure from official GIMS Greater Noida portal",
+  "hostel_fees": "Verify hostel & mess charges from official GIMS portal",
+  "placement_data": {
+    "placement_year": "Verify latest official GIMS placement report",
+    "is_expected_range": false,
+    "notes": "Distinguish GIMS PGDM placements from GNIOT AKTU MBA"
+  },
+  "scholarships": "Merit and entrance-score based scholarships as per GIMS policy",
+  "important_dates_note": "Verify 2027 PGDM application cycles and GD/PI dates",
+  "sources": ["https://www.gims.net.in/"],
+  "last_verified_date": "2026-12-02"
+}

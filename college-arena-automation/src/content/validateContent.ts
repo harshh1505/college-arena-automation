@@ -1,5 +1,9 @@
 import { GeneratedScript, PublishedTopicRecord, ValidationResult } from '../types.js';
-import { detectDuplicateTopic } from './detectDuplicates.js';
+import {
+  computeContentHash,
+  detectDuplicateTopic,
+  isContentHashDuplicate,
+} from './detectDuplicates.js';
 
 const BANNED_FILLER_PHRASES = [
   'in this fast-paced world',
@@ -31,6 +35,28 @@ export function validateContent(
   const dup = detectDuplicateTopic(script.topic, history);
   if (dup.isDuplicate) {
     errors.push(`Content validation failed: Duplicate topic (${dup.reason}).`);
+  }
+
+  const contentHash = computeContentHash([
+    script.topic,
+    script.headline,
+    script.takeaway,
+    ...script.sections.map((s) => s.title),
+  ]);
+  const hashDup = isContentHashDuplicate(contentHash, history);
+  if (hashDup) {
+    errors.push(
+      `Content validation failed: Duplicate content hash matching "${hashDup.topic}".`
+    );
+  }
+
+  if (script.publish_category === 'btech' || script.publish_category === 'mba') {
+    const cycleText = `${script.topic} ${script.headline} ${script.opening} ${script.youtube_title}`;
+    if (!cycleText.includes('2027')) {
+      errors.push(
+        `Admission validation failed: ${script.publish_category.toUpperCase()} script must clearly reference the 2027 admission cycle.`
+      );
+    }
   }
 
   if (!script.headline || script.headline.trim().length < 5) {

@@ -1,0 +1,32 @@
+{
+  "id": "bms-college-of-engineering",
+  "category": "btech",
+  "official_name": "BMS College of Engineering (BMSCE), Bengaluru",
+  "short_name": "BMS College of Engineering",
+  "primary_campus": "Bull Temple Road, Basavanagudi, Bengaluru",
+  "campuses": [
+    {
+      "campus_name": "BMSCE Main Campus",
+      "location": "Basavanagudi, Bengaluru, Karnataka",
+      "admission_website": "https://www.bmsce.ac.in/",
+      "notes": "Autonomous college affiliated to VTU; distinct from BMSIT&M (Yelahanka)."
+    }
+  ],
+  "official_website": "https://www.bmsce.ac.in/",
+  "official_admission_website": "https://www.bmsce.ac.in/",
+  "courses": ["BE CSE", "BE CSE (AI & ML)", "BE CSE (Data Science)", "BE ISE", "BE ECE", "BE EEE", "BE Mechanical", "BE Civil", "BE Aerospace", "BE Biotechnology"],
+  "eligibility": "10+2 with Physics, Mathematics and Chemistry/Biotech/CS; KCET / COMEDK UGET eligibility",
+  "entrance_exams": ["KCET", "COMEDK UGET"],
+  "admission_process": "KEA KCET counselling, COMEDK UGET counselling, and official Management quota",
+  "fees": "Separate fee structure for KCET, COMEDK, and Management quota; verify 2027 official BMSCE/KEA/COMEDK notices",
+  "hostel_fees": "Verify BMSCE hostel fees from official portal",
+  "placement_data": {
+    "placement_year": "Verify latest official BMSCE placement report",
+    "is_expected_range": false,
+    "notes": "Do not mix BMSCE Basavanagudi data with BMSIT&M Yelahanka"
+  },
+  "scholarships": "State government and BMSCE merit/need-based scholarships",
+  "important_dates_note": "Verify 2027 KCET and COMEDK UGET schedules",
+  "sources": ["https://www.bmsce.ac.in/", "https://www.comedk.org/"],
+  "last_verified_date": "2026-12-02"
+}

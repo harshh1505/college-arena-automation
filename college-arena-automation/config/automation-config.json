@@ -1,0 +1,64 @@
+{
+  "timezone": "Asia/Kolkata",
+  "admission_cycle_year": 2027,
+  "schedule_ist": {
+    "btech": {
+      "time_ist": "11:00",
+      "cron_utc": "30 5 * * *",
+      "label": "BTech Admission 2027"
+    },
+    "mba": {
+      "time_ist": "15:00",
+      "cron_utc": "30 9 * * *",
+      "label": "MBA Admission 2027"
+    },
+    "news": {
+      "time_ist": "19:00",
+      "cron_utc": "30 13 * * *",
+      "label": "Latest Education News"
+    }
+  },
+  "daily_allocation": {
+    "btech": 1,
+    "mba": 1,
+    "news": 1,
+    "total_daily": 3
+  },
+  "rotation": {
+    "college_cooldown_days": 7,
+    "topic_cooldown_cycles": 1
+  },
+  "branding": {
+    "channel_name": "COLLEGE ARENA",
+    "handle": "@college.arena01"
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "min_duration_seconds": 20,
+    "max_duration_seconds": 35
+  },
+  "hashtags": {
+    "btech": [
+      "#Shorts",
+      "#CollegeArena",
+      "#Admission2027",
+      "#BTechAdmission",
+      "#EngineeringAdmissions"
+    ],
+    "mba": [
+      "#Shorts",
+      "#CollegeArena",
+      "#Admission2027",
+      "#MBAAdmission",
+      "#PGDMAdmission"
+    ],
+    "news": [
+      "#Shorts",
+      "#CollegeArena",
+      "#EducationNews",
+      "#Admission2027"
+    ]
+  }
+}
