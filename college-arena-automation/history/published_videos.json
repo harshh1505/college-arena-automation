@@ -40,5 +40,33 @@
       "https://josaa.nic.in/josaa",
       "https://www.shiksha.com/engineering/articles/josaa-seat-allotment-result-blogId-200964"
     ]
+  },
+  {
+    "topic": "BMS College of Engineering (BMSCE Main Campus) — BTech Admission 2027 Overview (2027)",
+    "category": "BTech Admission 2027",
+    "content_type": "evergreen",
+    "template_type": "admission_announcement",
+    "published_date": "2026-12-02",
+    "published_timestamp_iso": "2026-12-02T18:00:58.142Z",
+    "youtube_video_id": "iNbuA1yelaA",
+    "youtube_url": "https://www.youtube.com/watch?v=iNbuA1yelaA",
+    "youtube_title": "BMSCE Bengaluru BTech Admission 2027: Eligibility & Timelines #Shorts",
+    "music_track": "07-corporate-summit-ambience.mp3",
+    "publish_category": "btech",
+    "college_id": "bms-college-of-engineering",
+    "college_name": "BMS College of Engineering (BMSCE), Bengaluru",
+    "campus": "BMSCE Main Campus",
+    "topic_format": "btech_admission_2027",
+    "content_hash": "c1d24d25f5ce0f5e",
+    "admission_year": 2027,
+    "poster_path": "output/posters/2026-12-02-btech-bms-college-of-engineering-b.png",
+    "video_path": "output/videos/2026-12-02-btech-bms-college-of-engineering-b.mp4",
+    "privacy_status": "public",
+    "sources": [
+      "https://bmsce.ac.in",
+      "https://bmsce.ac.in/home/Under-Graduation",
+      "https://collegedunia.com/college/5540-bms-college-of-engineering-bmsce-bangalore",
+      "https://zollege.in/college/164861-bms-college-of-engineering-bmsce-bangalore"
+    ]
   }
 ]

@@ -1,0 +1,122 @@
+{
+  "category": "btech",
+  "updated_at_iso": "2026-12-02T18:00:58.144Z",
+  "colleges": [
+    {
+      "college_id": "bms-college-of-engineering",
+      "official_name": "BMS College of Engineering (BMSCE), Bengaluru",
+      "campus": "BMSCE Main Campus",
+      "publish_count": 1,
+      "topics_covered": [
+        "btech_admission_2027"
+      ],
+      "hooks_used": [
+        "Planning BTech Admission 2027 at BMS College of Engineering?"
+      ],
+      "youtube_video_ids": [
+        "iNbuA1yelaA"
+      ],
+      "last_published_date": "2026-12-02",
+      "last_topic_format": "btech_admission_2027"
+    },
+    {
+      "college_id": "haldia-institute-of-technology",
+      "official_name": "Haldia Institute of Technology",
+      "campus": "Haldia, Purba Medinipur, West Bengal",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "heritage-institute-of-technology",
+      "official_name": "Heritage Institute of Technology, Kolkata",
+      "campus": "Anandapur, East Kolkata Township, Kolkata",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "iem-kolkata",
+      "official_name": "Institute of Engineering & Management (IEM), Kolkata",
+      "campus": "Salt Lake Sector V, Kolkata",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "kiit",
+      "official_name": "Kalinga Institute of Industrial Technology (KIIT) Deemed to be University",
+      "campus": "KIIT Bhubaneswar, Odisha",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "msrit-bangalore",
+      "official_name": "Ramaiah Institute of Technology (MSRIT), Bengaluru",
+      "campus": "MSR Nagar, Mathikere, Bengaluru",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "narula-institute-of-technology",
+      "official_name": "Narula Institute of Technology, Agarpara",
+      "campus": "Agarpara, Kolkata",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "rvce-bangalore",
+      "official_name": "R.V. College of Engineering (RVCE), Bengaluru",
+      "campus": "Mysore Road, Bengaluru, Karnataka",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "srm",
+      "official_name": "SRM Institute of Science and Technology (SRMIST)",
+      "campus": "SRM Kattankulathur (Main Campus, Chennai)",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "techno-india-university",
+      "official_name": "Techno India University, West Bengal",
+      "campus": "EM-4, Sector V, Salt Lake, Kolkata",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "techno-main-salt-lake",
+      "official_name": "Techno Main Salt Lake",
+      "campus": "EM-4/1, Sector V, Salt Lake, Kolkata",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "vit",
+      "official_name": "Vellore Institute of Technology (VIT)",
+      "campus": "VIT Vellore",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    }
+  ]
+}
