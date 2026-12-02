@@ -150,7 +150,9 @@ export function renderHeadlineBlock(headline: string, hook: string, startY = 205
   };
 }
 
-export function renderFooter(takeaway: string, cta: string, sources: string[]): string {
+export const MANDATORY_PHONE_CTA = 'Call 9831853797 for direct admission guidance';
+
+export function renderFooter(takeaway: string, _cta: string, sources: string[]): string {
   const takeawayLines = wrapText(takeaway, 48, 2);
   const sourceDomain = (() => {
     try {
@@ -161,19 +163,19 @@ export function renderFooter(takeaway: string, cta: string, sources: string[]): 
   })();
 
   return `
-    <!-- Footer Takeaway & CTA (Safe zone above y=1840) -->
+    <!-- Footer Takeaway & Mandatory Phone CTA (Safe zone above y=1840) -->
     <g id="footer-block">
-      <rect x="60" y="1520" width="960" height="168" rx="22" fill="${COLORS.navyCardAlt}" fill-opacity="0.92" stroke="${COLORS.yellow}" stroke-width="2.5"/>
-      <rect x="84" y="1540" width="170" height="32" rx="8" fill="${COLORS.yellow}"/>
-      <text x="169" y="1562" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="800" fill="${COLORS.navyDeep}" text-anchor="middle">KEY TAKEAWAY</text>
-      ${renderTextLines(takeawayLines, 84, 1608, 34, {
-        fontSize: 26,
+      <rect x="60" y="1512" width="960" height="162" rx="22" fill="${COLORS.navyCardAlt}" fill-opacity="0.94" stroke="${COLORS.skyBlue}" stroke-width="2"/>
+      <rect x="84" y="1530" width="170" height="32" rx="8" fill="${COLORS.skyBlue}"/>
+      <text x="169" y="1552" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="800" fill="${COLORS.navyDeep}" text-anchor="middle">KEY TAKEAWAY</text>
+      ${renderTextLines(takeawayLines, 84, 1596, 34, {
+        fontSize: 25,
         fontWeight: 700,
         fill: COLORS.white,
       })}
-      <rect x="60" y="1708" width="960" height="72" rx="16" fill="${COLORS.electricBlue}"/>
-      <text x="540" y="1752" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="800" fill="${COLORS.white}" text-anchor="middle">${escapeXml(cta.slice(0, 62))}</text>
-      <text x="540" y="1822" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="500" fill="${COLORS.slateMuted}" text-anchor="middle">Source: ${escapeXml(sourceDomain)}  |  @college.arena01</text>
+      <rect x="60" y="1690" width="960" height="90" rx="18" fill="${COLORS.yellow}" stroke="${COLORS.white}" stroke-width="2.5"/>
+      <text x="540" y="1745" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="31" font-weight="900" fill="${COLORS.navyDeep}" text-anchor="middle">${escapeXml(MANDATORY_PHONE_CTA)}</text>
+      <text x="540" y="1818" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="500" fill="${COLORS.slateMuted}" text-anchor="middle">Source: ${escapeXml(sourceDomain)}  |  @college.arena01</text>
     </g>
   `;
 }

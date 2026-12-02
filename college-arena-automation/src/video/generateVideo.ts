@@ -4,7 +4,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { promisify } from 'node:util';
 import { GeneratedScript, PublishedVideoRecord } from '../types.js';
-import { COLORS, escapeXml, wrapText } from '../design/templates/shared.js';
+import { COLORS, escapeXml, MANDATORY_PHONE_CTA, wrapText } from '../design/templates/shared.js';
 import { AppConfig } from '../utils/config.js';
 import { logger } from '../utils/logger.js';
 import { withRetry } from '../utils/retry.js';
@@ -102,7 +102,7 @@ export async function generateVideo(
     statOverlay,
     fontFiles
   );
-  renderOverlayBannerPng('COLLEGE ARENA', script.cta, COLORS.yellow, ctaOverlay, fontFiles);
+  renderOverlayBannerPng('ADMISSION GUIDANCE', MANDATORY_PHONE_CTA, COLORS.yellow, ctaOverlay, fontFiles);
 
   const ffmpeg = getFfmpegPath();
 

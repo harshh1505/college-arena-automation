@@ -1,3 +1,4 @@
+import { MANDATORY_PHONE_CTA } from '../design/templates/shared.js';
 import { GeneratedScript } from '../types.js';
 
 export interface YouTubeUploadMetadata {
@@ -35,6 +36,7 @@ export function generateYouTubeMetadata(script: GeneratedScript): YouTubeUploadM
     script.youtube_description.trim(),
     '',
     `Key Takeaway: ${script.takeaway}`,
+    `Direct Admission Guidance: ${MANDATORY_PHONE_CTA}`,
     '',
     'Sources & Official References:',
     sourcesBlock,
