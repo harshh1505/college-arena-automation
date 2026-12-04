@@ -1,0 +1,122 @@
+{
+  "category": "mba",
+  "updated_at_iso": "2026-12-04T07:01:55.672Z",
+  "colleges": [
+    {
+      "college_id": "bibs-kolkata",
+      "official_name": "Bengal Institute of Business Studies (BIBS), Kolkata",
+      "campus": "BIBS Kolkata",
+      "publish_count": 1,
+      "topics_covered": [
+        "mba_admission_2027"
+      ],
+      "hooks_used": [
+        "Planning an MBA in 2027? Check BIBS Kolkata"
+      ],
+      "youtube_video_ids": [
+        "dnNQ5FUz4tw"
+      ],
+      "last_published_date": "2026-12-04",
+      "last_topic_format": "mba_admission_2027"
+    },
+    {
+      "college_id": "eiilm-kolkata",
+      "official_name": "Eastern Institute for Integrated Learning in Management (EIILM), Kolkata",
+      "campus": "Waterloo Street / Salt Lake, Kolkata",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "gims-gniot",
+      "official_name": "GNIOT Institute of Management Studies (GIMS), Greater Noida",
+      "campus": "Greater Noida, Uttar Pradesh",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "great-lakes",
+      "official_name": "Great Lakes Institute of Management (Chennai & Gurgaon)",
+      "campus": "Great Lakes Chennai / Great Lakes Gurgaon",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "iem-kolkata-mba",
+      "official_name": "Institute of Engineering & Management (IEM), Kolkata — MBA",
+      "campus": "Salt Lake Sector V, Kolkata",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "iiswbm-kolkata",
+      "official_name": "Indian Institute of Social Welfare and Business Management (IISWBM), Kolkata",
+      "campus": "College Square West, Kolkata",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "imi-campuses",
+      "official_name": "International Management Institute (IMI) — Delhi, Kolkata & Bhubaneswar",
+      "campus": "IMI Delhi / IMI Kolkata / IMI Bhubaneswar (Independent Campuses)",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "imt-campuses",
+      "official_name": "Institute of Management Technology (IMT) — Ghaziabad, Nagpur & Hyderabad",
+      "campus": "IMT Ghaziabad / IMT Nagpur / IMT Hyderabad (Independent Campuses)",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "kiit-ksom",
+      "official_name": "KIIT School of Management (KSOM), Bhubaneswar",
+      "campus": "KIIT Bhubaneswar, Odisha",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "praxis-business-school",
+      "official_name": "Praxis Business School, Kolkata",
+      "campus": "Bakrahat Road, Kolkata",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "srm-mba",
+      "official_name": "SRM Institute of Science and Technology — Faculty of Management (MBA)",
+      "campus": "SRM Kattankulathur (Main Campus, Chennai)",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    },
+    {
+      "college_id": "upes-dehradun",
+      "official_name": "UPES Dehradun — School of Business",
+      "campus": "Bidholi / Kandoli Campus, Dehradun",
+      "publish_count": 0,
+      "topics_covered": [],
+      "hooks_used": [],
+      "youtube_video_ids": []
+    }
+  ]
+}

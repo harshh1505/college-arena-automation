@@ -41,5 +41,24 @@
     "topic_format": "btech_admission_2027",
     "content_hash": "c1d24d25f5ce0f5e",
     "admission_year": 2027
+  },
+  {
+    "topic": "BIBS Kolkata (BIBS Kolkata) — MBA Admission 2027 Overview (2027)",
+    "category": "MBA Admission 2027",
+    "content_type": "evergreen",
+    "template_type": "admission_announcement",
+    "published_date": "2026-12-04",
+    "published_timestamp_iso": "2026-12-04T07:01:55.670Z",
+    "youtube_video_id": "dnNQ5FUz4tw",
+    "youtube_url": "https://www.youtube.com/watch?v=dnNQ5FUz4tw",
+    "youtube_title": "BIBS Kolkata MBA Admission 2027: Fees, Exams & Placements #Shorts",
+    "music_track": "06-bright-future-arp.mp3",
+    "publish_category": "mba",
+    "college_id": "bibs-kolkata",
+    "college_name": "Bengal Institute of Business Studies (BIBS), Kolkata",
+    "campus": "BIBS Kolkata",
+    "topic_format": "mba_admission_2027",
+    "content_hash": "d55de1f4ffc0a39b",
+    "admission_year": 2027
   }
 ]
