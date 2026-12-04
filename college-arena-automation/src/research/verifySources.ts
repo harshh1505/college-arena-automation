@@ -11,27 +11,32 @@ import { logger } from '../utils/logger.js';
 import { withRetry } from '../utils/retry.js';
 import { searchSources } from './searchSources.js';
 
+const optStr = z
+  .string()
+  .nullish()
+  .transform((v) => v ?? undefined);
+
 const VerificationOutputSchema = z.object({
   verified_claims: z.array(
     z.object({
       claim: z.string(),
       source_url: z.string().url(),
       source_name: z.string(),
-      publication_date: z.string().optional(),
+      publication_date: optStr,
       retrieval_date: z.string(),
       verified: z.boolean(),
       is_estimate: z.boolean(),
-      notes: z.string().optional(),
+      notes: optStr,
     })
   ),
   verified_statistics: z.array(
     z.object({
       label: z.string(),
       value: z.string(),
-      unit: z.string().optional(),
+      unit: optStr,
       is_expected_range: z.boolean(),
       source_url: z.string().url(),
-      notes: z.string().optional(),
+      notes: optStr,
     })
   ),
   contradictions_found: z.array(z.string()),
@@ -47,9 +52,10 @@ const VerificationOutputSchema = z.object({
       'previous_year_reference',
       'not_yet_announced',
     ])
-    .optional(),
-  news_publication_date: z.string().optional(),
-  news_event_date: z.string().optional(),
+    .nullish()
+    .transform((v) => v ?? undefined),
+  news_publication_date: optStr,
+  news_event_date: optStr,
 });
 
 export async function verifyTopicSources(

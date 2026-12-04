@@ -29,7 +29,11 @@ export const GeneratedScriptSchema = z.object({
       z.object({
         title: z.string().min(2).max(60),
         points: z.array(z.string().min(4).max(140)).min(1).max(4),
-        highlight_stat: z.string().max(50).optional(),
+        highlight_stat: z
+          .string()
+          .max(50)
+          .nullish()
+          .transform((v) => v ?? undefined),
       })
     )
     .min(2)
@@ -39,7 +43,11 @@ export const GeneratedScriptSchema = z.object({
       z.object({
         label: z.string().min(2).max(45),
         value: z.string().min(1).max(45),
-        note: z.string().max(80).optional(),
+        note: z
+          .string()
+          .max(80)
+          .nullish()
+          .transform((v) => v ?? undefined),
       })
     )
     .min(1)
@@ -57,11 +65,17 @@ export const GeneratedScriptSchema = z.object({
       claim: z.string(),
       source_url: z.string().url(),
       source_name: z.string(),
-      publication_date: z.string().optional(),
+      publication_date: z
+        .string()
+        .nullish()
+        .transform((v) => v ?? undefined),
       retrieval_date: z.string(),
       verified: z.boolean(),
       is_estimate: z.boolean(),
-      notes: z.string().optional(),
+      notes: z
+        .string()
+        .nullish()
+        .transform((v) => v ?? undefined),
     })
   ),
 });

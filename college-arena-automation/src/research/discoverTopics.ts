@@ -33,7 +33,10 @@ const CandidateSchema = z.object({
   ]),
   search_queries: z.array(z.string()).min(1).max(4),
   rationale: z.string().min(5),
-  initial_publication_date: z.string().optional(),
+  initial_publication_date: z
+    .string()
+    .nullish()
+    .transform((v) => v ?? undefined),
   scores: z.object({
     audience_relevance: z.number().min(0).max(100),
     freshness: z.number().min(0).max(100),
