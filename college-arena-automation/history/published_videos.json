@@ -93,5 +93,33 @@
     "sources": [
       "https://collegedunia.com/college/17340-bengal-institute-of-business-studies-bibs-kolkata"
     ]
+  },
+  {
+    "topic": "Haldia Institute of Technology (Haldia Institute of Technology Main Campus) — BTech Admission 2027 Overview (2027)",
+    "category": "BTech Admission 2027",
+    "content_type": "evergreen",
+    "template_type": "admission_announcement",
+    "published_date": "2026-12-05",
+    "published_timestamp_iso": "2026-12-05T14:40:44.329Z",
+    "youtube_video_id": "iKmQgaQbBLQ",
+    "youtube_url": "https://www.youtube.com/watch?v=iKmQgaQbBLQ",
+    "youtube_title": "HIT Haldia BTech Admission 2027: Fees, Cutoffs & Seats #Shorts",
+    "music_track": "05-lofi-study-motivation.mp3",
+    "publish_category": "btech",
+    "college_id": "haldia-institute-of-technology",
+    "college_name": "Haldia Institute of Technology",
+    "campus": "Haldia Institute of Technology Main Campus",
+    "topic_format": "btech_admission_2027",
+    "content_hash": "e54e382fade36246",
+    "admission_year": 2027,
+    "poster_path": "output/posters/2026-12-05-btech-haldia-institute-of-technolo.png",
+    "video_path": "output/videos/2026-12-05-btech-haldia-institute-of-technolo.mp4",
+    "privacy_status": "public",
+    "sources": [
+      "https://hithaldia.ac.in/doc/Notice_2026_Final.pdf",
+      "https://hithaldia.ac.in/faqs",
+      "https://getintocampus.com/admission/haldia-institute-of-technology-direct-admission-management-quota",
+      "https://www.careers360.com/colleges/haldia-institute-of-technology-haldia"
+    ]
   }
 ]

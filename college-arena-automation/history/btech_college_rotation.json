@@ -1,6 +1,6 @@
 {
   "category": "btech",
-  "updated_at_iso": "2026-12-02T18:00:58.144Z",
+  "updated_at_iso": "2026-12-05T14:40:44.330Z",
   "colleges": [
     {
       "college_id": "bms-college-of-engineering",
@@ -22,11 +22,19 @@
     {
       "college_id": "haldia-institute-of-technology",
       "official_name": "Haldia Institute of Technology",
-      "campus": "Haldia, Purba Medinipur, West Bengal",
-      "publish_count": 0,
-      "topics_covered": [],
-      "hooks_used": [],
-      "youtube_video_ids": []
+      "campus": "Haldia Institute of Technology Main Campus",
+      "publish_count": 1,
+      "topics_covered": [
+        "btech_admission_2027"
+      ],
+      "hooks_used": [
+        "Planning BTech Admission 2027 at Haldia Institute of Technology?"
+      ],
+      "youtube_video_ids": [
+        "iKmQgaQbBLQ"
+      ],
+      "last_published_date": "2026-12-05",
+      "last_topic_format": "btech_admission_2027"
     },
     {
       "college_id": "heritage-institute-of-technology",
