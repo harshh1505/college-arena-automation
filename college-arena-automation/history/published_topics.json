@@ -79,5 +79,19 @@
     "topic_format": "btech_admission_2027",
     "content_hash": "e54e382fade36246",
     "admission_year": 2027
+  },
+  {
+    "topic": "XAT 2027 Registration Deadline Approaching: Last Date to Apply is December 6, 2026",
+    "category": "Education News",
+    "content_type": "news",
+    "template_type": "exam_deadline",
+    "published_date": "2026-12-06",
+    "published_timestamp_iso": "2026-12-05T21:26:23.371Z",
+    "youtube_video_id": "eZaIwGmRl3o",
+    "youtube_url": "https://www.youtube.com/watch?v=eZaIwGmRl3o",
+    "youtube_title": "XAT 2027 Last Date Alert! Apply By Dec 6 #Shorts",
+    "music_track": "02-tech-horizon-pulse.mp3",
+    "publish_category": "news",
+    "content_hash": "f2237327a69ce622"
   }
 ]
