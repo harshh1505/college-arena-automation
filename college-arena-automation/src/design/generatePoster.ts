@@ -7,7 +7,7 @@ import { AppConfig } from '../utils/config.js';
 import { logger } from '../utils/logger.js';
 import { generateBackground } from './generateBackground.js';
 import { renderPosterSvg } from './templates/index.js';
-import { CANVAS_HEIGHT, CANVAS_WIDTH } from './templates/shared.js';
+import { CANVAS_HEIGHT, CANVAS_WIDTH, getThemePalette } from './templates/shared.js';
 
 function findCustomLogo(brandingDir: string): string | null {
   if (!fs.existsSync(brandingDir)) return null;
@@ -59,18 +59,35 @@ export async function generatePoster(
 
   const renderedOverlay = resvg.render().asPng();
 
-  const composites: sharp.OverlayOptions[] = [{ input: renderedOverlay, top: 0, left: 0 }];
+  const palette = getThemePalette(script.publish_category);
+
+  // Crop/fit the hero image into the upper brochure hero band (y=136..536)
+  const heroBand = await sharp(bgPath)
+    .resize(CANVAS_WIDTH, 400, { fit: 'cover', position: 'center' })
+    .png()
+    .toBuffer();
+
+  const composites: sharp.OverlayOptions[] = [
+    { input: heroBand, top: 136, left: 0 },
+    { input: renderedOverlay, top: 0, left: 0 },
+  ];
 
   if (logoPath) {
     const resizedLogo = await sharp(logoPath)
-      .resize(62, 62, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .resize(70, 70, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
       .png()
       .toBuffer();
-    composites.push({ input: resizedLogo, top: 83, left: 74 });
+    composites.push({ input: resizedLogo, top: 34, left: 44 });
   }
 
-  await sharp(bgPath)
-    .resize(CANVAS_WIDTH, CANVAS_HEIGHT, { fit: 'cover' })
+  await sharp({
+    create: {
+      width: CANVAS_WIDTH,
+      height: CANVAS_HEIGHT,
+      channels: 4,
+      background: palette.canvasBg,
+    },
+  })
     .composite(composites)
     .png({ quality: 95 })
     .toFile(outputPath);

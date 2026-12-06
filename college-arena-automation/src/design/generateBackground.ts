@@ -118,17 +118,18 @@ export async function generateBackground(
   const theme = TEMPLATE_VISUAL_THEMES[templateType];
   const palettePrompt =
     publishCategory === 'mba'
-      ? 'Color palette: premium navy (#071426), rich teal (#0D9488) corporate accents, and subtle warm gold (#F59E0B) highlights. Theme: modern business school / corporate skyline.'
+      ? 'Bright daylight photography style: modern glass business school campus, sunlit corporate plaza, lush greenery, crisp blue sky, warm golden accents.'
       : publishCategory === 'news'
-      ? 'Color palette: deep editorial slate-navy (#090D16), subtle crimson (#E11D48) and amber (#F59E0B) broadcast light waves. Theme: modern education news studio.'
-      : 'Color palette: deep navy blue (#060F22), electric blue (#2563EB) engineering accents, and subtle yellow (#FACC15) highlights. Theme: modern engineering campus / technology.';
+      ? 'Clean modern editorial broadcast / university auditorium scene, bright studio lighting, crisp architectural depth, subtle crimson and gold accents.'
+      : 'Bright sunlit engineering university campus architecture, modern academic buildings, green lawns, crisp blue sky, vibrant daylight photography style.';
 
-  const prompt = `Create a vertical 9:16 atmospheric background illustration for an educational infographic about "${topic}".
+  const prompt = `Create a bright, high-resolution, vibrant editorial hero illustration for an Indian higher-education infographic about "${topic}".
 Visual theme: ${theme}.
 ${palettePrompt}
 CRITICAL CONSTRAINTS:
 - NO text, NO letters, NO numbers, NO words, NO logos, NO watermarks anywhere in the image.
-- Keep the center area dark, clean, and low-clutter so white and bright typography placed on top will be highly readable.`;
+- Bright, welcoming, daytime architectural/campus lighting (NOT dark or gloomy).
+- Place the main architectural subject slightly toward the right side of the frame so it looks balanced.`;
 
   try {
     const rawBuffer = await withRetry(
@@ -157,23 +158,9 @@ CRITICAL CONSTRAINTS:
       { maxAttempts: 3, stage: 'generateBackground' }
     );
 
-    // Resize to exact 1080x1920 and composite a subtle dark navy scrim for guaranteed contrast
-    const scrimSvg = Buffer.from(
-      `<svg width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="scrim" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#050B18" stop-opacity="0.82"/>
-            <stop offset="50%" stop-color="#07132A" stop-opacity="0.72"/>
-            <stop offset="100%" stop-color="#050B18" stop-opacity="0.88"/>
-          </linearGradient>
-        </defs>
-        <rect width="1080" height="1920" fill="url(#scrim)"/>
-      </svg>`
-    );
-
+    // Resize to 1080x1920 cleanly without crushing brightness
     await sharp(rawBuffer)
       .resize(1080, 1920, { fit: 'cover', position: 'center' })
-      .composite([{ input: scrimSvg, top: 0, left: 0 }])
       .png()
       .toFile(outputPath);
 
