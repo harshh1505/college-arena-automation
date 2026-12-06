@@ -1,6 +1,6 @@
 {
   "category": "mba",
-  "updated_at_iso": "2026-12-04T07:01:55.672Z",
+  "updated_at_iso": "2026-12-06T17:42:38.152Z",
   "colleges": [
     {
       "college_id": "bibs-kolkata",
@@ -22,11 +22,19 @@
     {
       "college_id": "eiilm-kolkata",
       "official_name": "Eastern Institute for Integrated Learning in Management (EIILM), Kolkata",
-      "campus": "Waterloo Street / Salt Lake, Kolkata",
-      "publish_count": 0,
-      "topics_covered": [],
-      "hooks_used": [],
-      "youtube_video_ids": []
+      "campus": "EIILM Kolkata",
+      "publish_count": 1,
+      "topics_covered": [
+        "mba_admission_2027"
+      ],
+      "hooks_used": [
+        "Planning an MBA in 2027? Check EIILM Kolkata"
+      ],
+      "youtube_video_ids": [
+        "H0JMeye6BaQ"
+      ],
+      "last_published_date": "2026-12-06",
+      "last_topic_format": "mba_admission_2027"
     },
     {
       "college_id": "gims-gniot",

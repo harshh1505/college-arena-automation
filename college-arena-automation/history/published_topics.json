@@ -93,5 +93,24 @@
     "music_track": "02-tech-horizon-pulse.mp3",
     "publish_category": "news",
     "content_hash": "f2237327a69ce622"
+  },
+  {
+    "topic": "EIILM Kolkata — MBA Admission 2027 Overview (2027)",
+    "category": "MBA Admission 2027",
+    "content_type": "evergreen",
+    "template_type": "admission_announcement",
+    "published_date": "2026-12-06",
+    "published_timestamp_iso": "2026-12-06T17:42:38.150Z",
+    "youtube_video_id": "H0JMeye6BaQ",
+    "youtube_url": "https://www.youtube.com/watch?v=H0JMeye6BaQ",
+    "youtube_title": "EIILM Kolkata MBA Admission 2027: Fees, Eligibility & Selection Process #Shorts",
+    "music_track": "04-breaking-news-momentum.mp3",
+    "publish_category": "mba",
+    "college_id": "eiilm-kolkata",
+    "college_name": "Eastern Institute for Integrated Learning in Management (EIILM), Kolkata",
+    "campus": "EIILM Kolkata",
+    "topic_format": "mba_admission_2027",
+    "content_hash": "402d194d46764ad6",
+    "admission_year": 2027
   }
 ]

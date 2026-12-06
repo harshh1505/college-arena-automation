@@ -143,5 +143,32 @@
       "https://www.business-standard.com/content/press-releases-ani/xat-2027-registration-closes-on-december-6-final-opportunity-for-mba-pgdm-aspirants-126112700711_1.html",
       "https://www.shiksha.com/news/mba-xat-registration-last-date-2027-december-6-live-updates-blogId-248172"
     ]
+  },
+  {
+    "topic": "EIILM Kolkata — MBA Admission 2027 Overview (2027)",
+    "category": "MBA Admission 2027",
+    "content_type": "evergreen",
+    "template_type": "admission_announcement",
+    "published_date": "2026-12-06",
+    "published_timestamp_iso": "2026-12-06T17:42:38.150Z",
+    "youtube_video_id": "H0JMeye6BaQ",
+    "youtube_url": "https://www.youtube.com/watch?v=H0JMeye6BaQ",
+    "youtube_title": "EIILM Kolkata MBA Admission 2027: Fees, Eligibility & Selection Process #Shorts",
+    "music_track": "04-breaking-news-momentum.mp3",
+    "publish_category": "mba",
+    "college_id": "eiilm-kolkata",
+    "college_name": "Eastern Institute for Integrated Learning in Management (EIILM), Kolkata",
+    "campus": "EIILM Kolkata",
+    "topic_format": "mba_admission_2027",
+    "content_hash": "402d194d46764ad6",
+    "admission_year": 2027,
+    "poster_path": "output/posters/2026-12-06-mba-eiilm-kolkata-mba-admission-.png",
+    "video_path": "output/videos/2026-12-06-mba-eiilm-kolkata-mba-admission-.mp4",
+    "privacy_status": "public",
+    "sources": [
+      "https://eiilm.co.in/admission/criteria",
+      "https://getintocampus.com/mba/eiilm-kolkata-mba-admission",
+      "https://eiilm.co.in/admission/apply-now"
+    ]
   }
 ]
