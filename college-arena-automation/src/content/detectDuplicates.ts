@@ -6,6 +6,8 @@ const STOP_WORDS = new Set([
   'the', 'a', 'an', 'in', 'of', 'for', 'to', 'and', 'or', 'on', 'with',
   'by', 'is', 'are', 'vs', 'versus', 'india', 'indian', 'college', 'colleges',
   'best', 'top', 'guide', 'latest', 'update', 'updates', 'news', '2025', '2026', '2027',
+  'btech', 'mba', 'pgdm', 'admission', 'admissions', 'overview', 'campus', 'main',
+  'institute', 'technology', 'engineering', 'management', 'school', 'university',
 ]);
 
 export function normalizeTopicTokens(text: string): Set<string> {
@@ -37,7 +39,8 @@ export interface DuplicateCheckResult {
 export function detectDuplicateTopic(
   candidateTopic: string,
   history: PublishedTopicRecord[],
-  similarityThreshold = 0.55
+  similarityThreshold = 0.55,
+  candidateCollegeId?: string
 ): DuplicateCheckResult {
   const normalizedCandidate = candidateTopic.trim().toLowerCase();
   const candidateTokens = normalizeTopicTokens(candidateTopic);
@@ -46,6 +49,14 @@ export function detectDuplicateTopic(
   let bestMatch: string | undefined;
 
   for (const record of history) {
+    // Different colleges should never be treated as semantic duplicates of each other
+    if (
+      candidateCollegeId &&
+      record.college_id &&
+      record.college_id !== candidateCollegeId
+    ) {
+      continue;
+    }
     const normalizedExisting = record.topic.trim().toLowerCase();
     if (normalizedCandidate === normalizedExisting) {
       return {

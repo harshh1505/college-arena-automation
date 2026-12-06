@@ -93,7 +93,12 @@ export async function runCategoryPipeline(
   if (category === 'btech' || category === 'mba') {
     const rotationOrder = selectCollegeRotationOrder(category, config, publishedTopics);
     for (const item of rotationOrder) {
-      const dupCheck = detectDuplicateTopic(item.candidate.topic, publishedTopics, 0.72);
+      const dupCheck = detectDuplicateTopic(
+        item.candidate.topic,
+        publishedTopics,
+        0.55,
+        item.college.id
+      );
       if (dupCheck.isDuplicate) {
         logger.warn(
           'pipeline',

@@ -128,7 +128,11 @@ export function buildCollegeTopicCandidate(
 ): TopicCandidate {
   const domain = extractDomain(college.official_website);
   const degreeLabel = category === 'btech' ? 'BTech' : 'MBA/PGDM';
-  const topic = `${college.short_name} (${campusName}) — ${topicFormat.label} (2027)`;
+  const campusLabel =
+    campusName.toLowerCase().includes(college.short_name.toLowerCase())
+      ? ''
+      : ` (${campusName})`;
+  const topic = `${college.short_name}${campusLabel} — ${topicFormat.label} (2027)`;
 
   const searchQueries = [
     domain

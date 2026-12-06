@@ -32,7 +32,7 @@ export function validateContent(
     );
   }
 
-  const dup = detectDuplicateTopic(script.topic, history);
+  const dup = detectDuplicateTopic(script.topic, history, 0.55, script.college_id);
   if (dup.isDuplicate) {
     errors.push(`Content validation failed: Duplicate topic (${dup.reason}).`);
   }
