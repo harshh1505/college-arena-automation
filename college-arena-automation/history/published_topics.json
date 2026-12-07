@@ -126,5 +126,24 @@
     "music_track": "08-inspired-journey-cinematic.mp3",
     "publish_category": "news",
     "content_hash": "67268c4acaa4f12d"
+  },
+  {
+    "topic": "IEM Kolkata (IEM Salt Lake (Management House / Gurukul / Ashram)) — BTech Admission 2027 Overview (2027)",
+    "category": "BTech Admission 2027",
+    "content_type": "evergreen",
+    "template_type": "admission_announcement",
+    "published_date": "2026-12-07",
+    "published_timestamp_iso": "2026-12-07T17:31:35.328Z",
+    "youtube_video_id": "EX0pt_uhDJE",
+    "youtube_url": "https://www.youtube.com/watch?v=EX0pt_uhDJE",
+    "youtube_title": "IEM Kolkata BTech Admission 2027: Fees, Entrance Exams & Packages #Shorts",
+    "music_track": "03-executive-focus-groove.mp3",
+    "publish_category": "btech",
+    "college_id": "iem-kolkata",
+    "college_name": "Institute of Engineering & Management (IEM), Kolkata",
+    "campus": "IEM Salt Lake (Management House / Gurukul / Ashram)",
+    "topic_format": "btech_admission_2027",
+    "content_hash": "1cf7a03c9b1970ef",
+    "admission_year": 2027
   }
 ]

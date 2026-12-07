@@ -1,6 +1,6 @@
 {
   "category": "btech",
-  "updated_at_iso": "2026-12-05T14:40:44.330Z",
+  "updated_at_iso": "2026-12-07T17:31:35.329Z",
   "colleges": [
     {
       "college_id": "bms-college-of-engineering",
@@ -48,11 +48,19 @@
     {
       "college_id": "iem-kolkata",
       "official_name": "Institute of Engineering & Management (IEM), Kolkata",
-      "campus": "Salt Lake Sector V, Kolkata",
-      "publish_count": 0,
-      "topics_covered": [],
-      "hooks_used": [],
-      "youtube_video_ids": []
+      "campus": "IEM Salt Lake (Management House / Gurukul / Ashram)",
+      "publish_count": 1,
+      "topics_covered": [
+        "btech_admission_2027"
+      ],
+      "hooks_used": [
+        "Planning BTech Admission 2027 at IEM Kolkata?"
+      ],
+      "youtube_video_ids": [
+        "EX0pt_uhDJE"
+      ],
+      "last_published_date": "2026-12-07",
+      "last_topic_format": "btech_admission_2027"
     },
     {
       "college_id": "kiit",
