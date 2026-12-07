@@ -222,5 +222,34 @@
       "https://admissionwalaedu.in/iem-kolkata-btech-admission",
       "https://www.shiksha.com/college/institute-of-engineering-and-management-salt-lake-city-kolkata-23742"
     ]
+  },
+  {
+    "topic": "GIMS GNIOT (GIMS Greater Noida (PGDM)) — MBA Admission 2027 Overview (2027)",
+    "category": "MBA Admission 2027",
+    "content_type": "evergreen",
+    "template_type": "admission_announcement",
+    "published_date": "2026-12-08",
+    "published_timestamp_iso": "2026-12-07T23:07:32.296Z",
+    "youtube_video_id": "mlTlNR6aPjE",
+    "youtube_url": "https://www.youtube.com/watch?v=mlTlNR6aPjE",
+    "youtube_title": "GIMS GNIOT PGDM Admission 2027 Open! Fees, Exams & Process #Shorts",
+    "music_track": "06-bright-future-arp.mp3",
+    "publish_category": "mba",
+    "college_id": "gims-gniot",
+    "college_name": "GNIOT Institute of Management Studies (GIMS), Greater Noida",
+    "campus": "GIMS Greater Noida (PGDM)",
+    "topic_format": "mba_admission_2027",
+    "content_hash": "b527488bc33348c9",
+    "admission_year": 2027,
+    "poster_path": "output/posters/2026-12-08-mba-gims-gniot-gims-greater-noid.png",
+    "video_path": "output/videos/2026-12-08-mba-gims-gniot-gims-greater-noid.mp4",
+    "privacy_status": "public",
+    "sources": [
+      "https://www.gims.net.in/fee-structure.php",
+      "https://www.gims.net.in/admissions-at-gims.php",
+      "https://caderaedu.com/college/gniot-institute-of-management-studies-greater-noida",
+      "https://x.com/GNIOTCollege/status/2126216189856854240",
+      "https://www.shiksha.com/college/greater-noida-institute-of-technology-32439"
+    ]
   }
 ]

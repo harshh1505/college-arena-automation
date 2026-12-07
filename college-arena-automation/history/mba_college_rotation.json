@@ -1,6 +1,6 @@
 {
   "category": "mba",
-  "updated_at_iso": "2026-12-06T17:42:38.152Z",
+  "updated_at_iso": "2026-12-07T23:07:32.297Z",
   "colleges": [
     {
       "college_id": "bibs-kolkata",
@@ -39,11 +39,19 @@
     {
       "college_id": "gims-gniot",
       "official_name": "GNIOT Institute of Management Studies (GIMS), Greater Noida",
-      "campus": "Greater Noida, Uttar Pradesh",
-      "publish_count": 0,
-      "topics_covered": [],
-      "hooks_used": [],
-      "youtube_video_ids": []
+      "campus": "GIMS Greater Noida (PGDM)",
+      "publish_count": 1,
+      "topics_covered": [
+        "mba_admission_2027"
+      ],
+      "hooks_used": [
+        "Planning an MBA in 2027? Check GIMS GNIOT"
+      ],
+      "youtube_video_ids": [
+        "mlTlNR6aPjE"
+      ],
+      "last_published_date": "2026-12-08",
+      "last_topic_format": "mba_admission_2027"
     },
     {
       "college_id": "great-lakes",
