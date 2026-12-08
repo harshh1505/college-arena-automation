@@ -251,5 +251,26 @@
       "https://x.com/GNIOTCollege/status/2126216189856854240",
       "https://www.shiksha.com/college/greater-noida-institute-of-technology-32439"
     ]
+  },
+  {
+    "topic": "CMAT 2027 Exam Date Revised to February 11 and Registration Timeline",
+    "category": "Education News",
+    "content_type": "news",
+    "template_type": "exam_deadline",
+    "published_date": "2026-12-08",
+    "published_timestamp_iso": "2026-12-08T03:08:33.734Z",
+    "youtube_video_id": "wKEccViSxFE",
+    "youtube_url": "https://www.youtube.com/watch?v=wKEccViSxFE",
+    "youtube_title": "CMAT 2027 Exam Date Released! Feb 11 CBT & Registration Details #Shorts",
+    "music_track": "05-lofi-study-motivation.mp3",
+    "publish_category": "news",
+    "content_hash": "640427fa00000e93",
+    "poster_path": "output/posters/2026-12-08-news-cmat-2027-exam-date-revised-.png",
+    "video_path": "output/videos/2026-12-08-news-cmat-2027-exam-date-revised-.mp4",
+    "privacy_status": "public",
+    "sources": [
+      "https://cdnbbsr.s3waas.gov.in/s3a381c2c35c9157f6b67fd07d5a200ae1/uploads/2026/11/202611231540740915.pdf",
+      "https://www.shiksha.com/mba/articles/cmat-2027-exam-date-registration-syllabus-preparation-tips-blogId-220376"
+    ]
   }
 ]
